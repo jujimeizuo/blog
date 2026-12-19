@@ -1788,6 +1788,14 @@ article .content .hexo-callout[data-callout="quote"] {
   flex-wrap: wrap;
   row-gap: 0.5rem;
 }
+#footer .site-stats > span {
+  white-space: nowrap;
+}
+#footer .site-stats [id^="busuanzi_value_"] {
+  display: inline-block;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
+}
 #footer li {
   display: inline-block;
   margin-right: 0.6rem;
