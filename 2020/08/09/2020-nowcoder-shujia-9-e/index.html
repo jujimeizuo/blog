@@ -188,7 +188,7 @@
 
   <div class="content e-content" itemprop="articleBody">
     <p>传送门：<a target="_blank" rel="noopener" href="https://ac.nowcoder.com/acm/contest/5674/E">https://ac.nowcoder.com/acm/contest/5674/E</a></p>
-<h2 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h2><p><img src="/images/2020/08/20200808213125440.png"></p>
+<h2 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h2><p><img src="/images/2020/08/20200808213125440.png.webp" loading="lazy" decoding="async" width="829" height="667"></p>
 <p>$求\prod_{i=a}^b\prod_{i=c}^dgcd(x^i, y^j) mod998244353的值$</p>
 <h2 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h2><p>观察上式，我们知道$gcd$是$x,y$的所有质因子个数的$min(a,b)$，即$gcd(x,y)=\sum_{i=1}^np_i^{min(ai,bi）}$（ai,bi分别是x,y公共质因子的次幂） 所以，我们可以统计$x,y$的每个公共质因子的次幂，然后再全部整合累乘得出答案。</p>
 <p>一步一步分析： 要求$\prod_{i=a}^b \prod_{i=c}^dgcd(x^i, y^j)$ 其实求的就是$\prod_{px ,py}p_k^{\sum_{i=a}^{b}\sum_{j=c}^dmin(Ai,Bj)}$(A,B分别为x,y分解出质因子p的次幂) 先统计x,y所有的公共质因子的次幂，然后再累乘即可 所以我们可以先质数筛把\sqrt{1e9}以内的所有质数筛出来，所以范围我定为2e5以内的质数了，然后再分解x和y的质因子，分别把公共质因子p和该因子的次幂cx,cy存在数组里，方便下面步骤的实现 然后单独分析单个公共质因子p，得$p^{\sum_{i=a}^b\sum_{j=c}^d min(Ai,Bj)}$ $先比较Ai和Bj的大小：$ $\qquad当Ai \leq Bj时，即j \geq \left \lceil \frac{Ai}{B}\right \rceil，p^{min(Ai,Bj)}=p^{Ai}$ $\qquad当Ai &gt; Bj时，即j &lt; \left \lceil \frac{Ai}{B}\right \rceil，p^{min(Ai,Bj)}=p^{Bj}$</p>

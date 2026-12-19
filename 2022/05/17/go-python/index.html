@@ -14,7 +14,7 @@
 <meta property="og:description" content="视觉智慧实践课上需要写深度学习-图像检索的大作业。Python是机器&#x2F;深度学习御用开发语言，Golang是新时代后端开发语言。Python很适合算法写模型，而Golang很适合提供API服务，两位同志都红的发紫。（抄袭） 所以算法方面用python写的sift，qt不想写（不喜欢），最近又在学go，所以准备用gin搭建web端，不过go和python之间好像有什么联系，没错，就是go-python">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2022-05-17T14:34:42.000Z">
-<meta property="article:modified_time" content="2024-04-01T11:19:02.092Z">
+<meta property="article:modified_time" content="2026-12-19T07:01:26.883Z">
 <meta property="article:author" content="jujimeizuo">
 <meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
@@ -177,8 +177,8 @@
     <p><strong>视觉智慧实践课上需要写深度学习-图像检索的大作业。Python是机器/深度学习御用开发语言，Golang是新时代后端开发语言。Python很适合算法写模型，而Golang很适合提供API服务，两位同志都红的发紫。（抄袭）</strong></p>
 <p><strong>所以算法方面用python写的sift，qt不想写（不喜欢），最近又在学go，所以准备用gin搭建web端，不过go和python之间好像有什么联系，没错，就是go-python，所以开始吧。</strong></p>
 <h4 id="go-python"><a href="#go-python" class="headerlink" title="go-python"></a>go-python</h4><ul>
-<li><a href="github.com/sbinet/go-python">go-python</a>主要用在python2.x</li>
-<li><a href="github.com/DataDog/go-python3">go-python3</a>主要用来在python3.x</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/sbinet/go-python">go-python</a>主要用在python2.x</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/DataDog/go-python3">go-python3</a>主要用来在python3.x</li>
 </ul>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">go get -u github.com/DataDog/go-python3</span><br></pre></td></tr></tbody></table></figure>
 
@@ -192,7 +192,7 @@
 <li>下好之后，需要用到pkg-config</li>
 </ul>
 <p>解决方案：</p>
-<p>下载<a href="python.org/downloads/macos/">python3.7</a>，然后用anaconda或者venv创建虚拟环境。</p>
+<p>下载<a target="_blank" rel="noopener" href="https://www.python.org/downloads/macos/">python3.7</a>，然后用anaconda或者venv创建虚拟环境。</p>
 <p>我通过<code>brew install pkg-config</code>，然后<code>export $PKG_CONFIG_PATH=/usr/local/bin/pkg-config</code>，还是不太行。 原来需要用到python3.7里的pkg-config。</p>
 <p>直接执行下面:</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo vim ~/.bash_profile</span><br><span class="line"><span class="built_in">export</span> <span class="variable">$PKG_CONFIG_PATH</span>=/Library/Frameworks/Python.framework/Versions/3.7/lib/pkgconfig</span><br><span class="line"><span class="built_in">source</span> ~/.bash_profile</span><br></pre></td></tr></tbody></table></figure>
@@ -228,7 +228,7 @@
     </div>
     <div>
       <span class="post-copyright-label">更新于</span>
-      <time datetime="2024-04-01T11:19:02.092Z">2024-04-01</time>
+      <time datetime="2026-12-19T07:01:26.883Z">2026-12-19</time>
     </div>
     <div>
       <span class="post-copyright-label">许可协议</span>

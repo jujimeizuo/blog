@@ -1689,6 +1689,25 @@ article .content .hexo-callout[data-callout="quote"] {
     text-align: left;
   }
 }
+#archive .topics dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1.5rem;
+}
+#archive .topics dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  #archive .topics dl {
+    grid-template-columns: 1fr;
+  }
+  #archive .topics dt:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+}
 .blog-post-comments {
   margin-top: 4rem;
 }

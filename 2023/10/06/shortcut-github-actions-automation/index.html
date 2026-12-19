@@ -189,7 +189,7 @@
 </ul>
 <h2 id="如何触发-Actions"><a href="#如何触发-Actions" class="headerlink" title="如何触发 Actions"></a>如何触发 Actions</h2><ul>
 <li><p>首先在 yml 文件中增加 <code>workflow_dispatch</code>: 可以手动触发</p>
-<p><img src="/images/2023/10/workflow_dispatch.jpg" alt="srcworkflow_dispatch"></p>
+<p><img src="/images/2023/10/workflow_dispatch.jpg.webp" alt="srcworkflow_dispatch" loading="lazy" decoding="async" width="277" height="178"></p>
 </li>
 <li><p>先拿到这个项目的 actions id (需要自行申请 token)</p>
 <ul>
@@ -198,7 +198,7 @@
 <li><p>执行下面代码获取 actionid</p>
 <figure class="highlight shell"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl https://api.github.com/repos/jujimeizuo/running_page/actions/workflows -H "Authorization: token d8xxxxxxxxxx" ## change to your config</span><br></pre></td></tr></tbody></table></figure></li>
 </ul>
-<p><img src="/images/2023/10/get-action-id.jpg" alt="get-action-id"></p>
+<p><img src="/images/2023/10/get-action-id.jpg.webp" alt="get-action-id" loading="lazy" decoding="async" width="939" height="927"></p>
 </li>
 <li><p>拿到 action id 就可以利用 api post 触发 action 啦</p>
 <figure class="highlight shell"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -H "Content-Type:application/json" -X POST -d '{"inputs": {}, "ref":"master"}' https://api.github.com/repos/jujimeizu/running_page/actions/workflows/: ${actionid}/dispatches -H "Authorization: token d8e03d6xxxxxxxxxxxx"  ## change to your config</span><br></pre></td></tr></tbody></table></figure></li>
@@ -207,9 +207,9 @@
 <li>通过 icloud 获取 <a target="_blank" rel="noopener" href="https://www.icloud.com/shortcuts/4a5807a98b9a4e359815ff179c62bacb">running-page-template</a></li>
 <li>修改下面图片中字典的值即可</li>
 </ul>
-<p><img src="/images/2023/10/running-page-template.jpg" alt="running-page-template"></p>
-<h3 id="自动化"><a href="#自动化" class="headerlink" title="自动化"></a>自动化</h3><p><img src="/images/2023/10/new-automation.png" alt="new-automation"> <img src="/images/2023/10/select-close.png" alt="select-close"></p>
-<p><img src="/images/2023/10/select-shortcut.png" alt="select-shortcut"> <img src="/images/2023/10/finish-automation.png" alt="finish-automation"></p>
+<p><img src="/images/2023/10/running-page-template.jpg.webp" alt="running-page-template" loading="lazy" decoding="async" width="1413" height="1167"></p>
+<h3 id="自动化"><a href="#自动化" class="headerlink" title="自动化"></a>自动化</h3><p><img src="/images/2023/10/new-automation.png.webp" alt="new-automation" loading="lazy" decoding="async" width="1242" height="2688"> <img src="/images/2023/10/select-close.png.webp" alt="select-close" loading="lazy" decoding="async" width="1242" height="2688"></p>
+<p><img src="/images/2023/10/select-shortcut.png.webp" alt="select-shortcut" loading="lazy" decoding="async" width="1242" height="2688"> <img src="/images/2023/10/finish-automation.png.webp" alt="finish-automation" loading="lazy" decoding="async" width="1242" height="2688"></p>
 <h2 id="其他"><a href="#其他" class="headerlink" title="其他"></a>其他</h2><ul>
 <li>可以通过关闭闹钟来同步自己的起床记录——这也是 yihong 大神写的</li>
 <li>可以利用一个 action 触发另一个项目的 action，实现另一个 repo 的更新</li>

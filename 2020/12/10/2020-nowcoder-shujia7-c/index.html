@@ -199,7 +199,7 @@
 <p><strong>这里的dep[1]是从0开始算的，不是dep[1] =1;</strong></p>
 <p>每次操作1的时候，都会对每个点增加w-dep[x]和减去每个点的dep[y] 所以用一个全局变量Sum维护w-dep[x]，用num维护的操作一的次数即可。</p>
 <p>那么怎么维护dis[lca(x,y)]呢？先来看看这个图：</p>
-<p><img src="/images/2020/12/20201211140940270.png"></p>
+<p><img src="/images/2020/12/20201211140940270.png" loading="lazy" decoding="async" width="560" height="548"></p>
 <p>所以我们不用每次求两个点的LCA，那样做复杂度爆炸!</p>
 <p><strong>我们只需要将根节点1到节点x之间的简单路径每次增加2即可。</strong></p>
 <p><strong>因为对于其他点，当我们查询dis(1,y)时，只增加经过lca到节点1之间的权值，而y到lca之间的权值没有增加，我们也不想要增加，这样就得到我们想要的效果。</strong></p>

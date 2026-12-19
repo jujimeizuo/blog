@@ -189,13 +189,13 @@
 
   <div class="content e-content" itemprop="articleBody">
     <p>传送门：<a target="_blank" rel="noopener" href="https://ac.nowcoder.com/acm/contest/9981/H">https://ac.nowcoder.com/acm/contest/9981/H</a> <strong>今天被大一按在地上摩擦，很不爽（估计以后都是，呜呜呜</strong></p>
-<h2 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h2><p><img src="/images/2021/02/20210201232512185.png"></p>
+<h2 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h2><p><img src="/images/2021/02/20210201232512185.png.webp" loading="lazy" decoding="async" width="369" height="235"></p>
 <p>求$a \uparrow \uparrow n$的最后一位。</p>
 <p>小知识：$\uparrow$ 这个符号是高德纳箭头，感兴趣的小伙伴可以自行百度，和已知的最大数有关联。</p>
 <h2 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h2><p>在我学欧拉降幂的时候，做过这样的一个题目，求$2^{2^{2^{…}}} mod\;p$。 <strong>注意：</strong>是无穷多个，而不是有限个。</p>
 <p>所以这很好地告诉我们，当幂次巨大时，mod之后基本上不会发生什么变化了。这一题只不过是\%10而已。</p>
 <p>$要解决这一题，我们需要知道一个知识点：欧拉降幂</p>
-<p><img src="/images/2021/02/20210201233024375.png"></p>
+<p><img src="/images/2021/02/20210201233024375.png" loading="lazy" decoding="async" width="381" height="100"></p>
 <p>因为我们的p是10，不一定满足朴素版欧拉降幂。所以需要下面的广义欧拉降幂。</p>
 <p>当我们要求$a^{a^{a^{a…}}} \%10$时，用广义欧拉降幂可得：</p>
 <p>$$a^{a^{a^{a^{a^{…} \%1} \%2 + 2}} \%4 + 4} \%10$$</p>

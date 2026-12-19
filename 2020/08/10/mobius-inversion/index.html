@@ -307,7 +307,7 @@
 <p>$只有当i，j…x都是d的倍数的时候，最终答案+1，根据容斥原理，那么在[l,r]中d倍数有\ {\frac{r}{d}-\frac{l-1}{d}}，对于所有的i，j…x，他们当中所有[l,r]的d的倍数的个数有\ {(\frac{r}{d}-\frac{l-1}{d})^n}，即为：$</p>
 <p>$$\sum_{d=1}^{r}\mu(d)*(\frac{r}{d}-\frac{l-1}{d})^n$$</p>
 <p>$这里的H非常大，如果用线性筛去处理\mu，会直接Wa掉，因为没法处理到10^9次方那么大的前缀和，数组也开不了那么大。后果：$</p>
-<p><img src="https://img-blog.csdnimg.cn/20200815153844583.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2Z6dHNpbGx5,size_16,color_FFFFFF,t_70##pic_center" alt="在这里插入图片描述"> $这里的AC可能就是一小部分的运气罢了。如果用线性筛，RE的RE，WA的WA，所以推荐用杜教筛取筛。$</p>
+<p><img src="https://img-blog.csdnimg.cn/20200815153844583.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2Z6dHNpbGx5,size_16,color_FFFFFF,t_70##pic_center" alt="在这里插入图片描述" loading="lazy" decoding="async"> $这里的AC可能就是一小部分的运气罢了。如果用线性筛，RE的RE，WA的WA，所以推荐用杜教筛取筛。$</p>
 <p>$\ {设f(d)=\mu(d),S(r)=\sum_{d=1}^nf(d)，这里的S就是要求的前缀和。}$ $我们选择\ {g=I},则\sum_{i=1}^r(f*g)i=\sum_{i=1}^r(\mu*I)i=\sum_{i=1}^r\varepsilon (i)=1。$</p>
 <p>$枚举y：$</p>
 <p>$$\sum_{y=1}^rg(y)\sum_{x=1}^{\left \lfloor \frac{r}{y} \right \rfloor)}f(x)$$</p>

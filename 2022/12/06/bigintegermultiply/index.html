@@ -195,7 +195,7 @@
 <h4 id="方法二：分治"><a href="#方法二：分治" class="headerlink" title="方法二：分治"></a>方法二：分治</h4><p>时间复杂度：$O(n^{log^3}) \approx O(n^{\frac{3}{2}}) \approx O(n^{1.59})$</p>
 <h2 id="思路-1"><a href="#思路-1" class="headerlink" title="思路"></a>思路</h2><p>分治算法解题的一般步骤：</p>
 <p>分解：将要解决的问题划分为若干个规模较小的同类问题 求解：当子问题划分的足够小时，用较简单的方法解决 合并：按原问题的要求，将子问题的解逐层合并构成原问题的解</p>
-<h3 id="X和Y的位数相同"><a href="#X和Y的位数相同" class="headerlink" title="X和Y的位数相同"></a>X和Y的位数相同</h3><p><img src="/images/2022/12/20201129001414493.png" alt="X和Y的位数相同"></p>
+<h3 id="X和Y的位数相同"><a href="#X和Y的位数相同" class="headerlink" title="X和Y的位数相同"></a>X和Y的位数相同</h3><p><img src="/images/2022/12/20201129001414493.png" alt="X和Y的位数相同" loading="lazy" decoding="async" width="714" height="159"></p>
 <p>$$ X = A_{10}^{\frac{n}{2}}+B \quad Y=C_{10}^{\frac{2}{n}} + D $$</p>
 <p>$$ XY = (A_{10}^{\frac{n}{2}}+B)_(C*10^{\frac{n}{2}}+D) $$</p>
 <p>$$ XY = AC_{10}^n+(AD+BC)_{10}^{\frac{2}{n}}+BD $$</p>

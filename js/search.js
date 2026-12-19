@@ -41,15 +41,6 @@ var searchFunc = function(path, searchId, contentId) {
     results.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
   }
 
-  function plainText(html) {
-    var doc = new DOMParser().parseFromString(html, 'text/html');
-    doc.querySelectorAll('script, style, figure').forEach(function(node) { node.remove(); });
-    doc.querySelectorAll('p, div, li, br, h1, h2, h3, h4, tr').forEach(function(node) {
-      node.appendChild(doc.createTextNode(' '));
-    });
-    return doc.body.textContent.replace(/\s+/g, ' ').trim();
-  }
-
   function highlight(node, text, pattern) {
     var offset = 0;
     text.replace(pattern, function(match, index) {
@@ -123,13 +114,13 @@ var searchFunc = function(path, searchId, contentId) {
     setStatus('loading');
     $.ajax({
       url: path,
-      dataType: 'xml',
+      dataType: 'json',
       timeout: 20000,
-      success: function(xml) {
-        data = Array.from(xml.querySelectorAll('entry')).map(function(entry) {
-          var title = (entry.querySelector('title')?.textContent || '').trim() || 'Untitled';
-          var content = plainText(entry.querySelector('content')?.textContent || '');
-          var url = entry.querySelector('link')?.getAttribute('href') || '';
+      success: function(posts) {
+        data = posts.map(function(post) {
+          var title = post.title;
+          var content = post.content;
+          var url = post.url;
           try {
             var parsed = new URL(url, document.baseURI);
             if (!/^https?:$/.test(parsed.protocol)) return null;

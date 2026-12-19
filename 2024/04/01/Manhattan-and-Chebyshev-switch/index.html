@@ -198,12 +198,12 @@
 </ol>
 </blockquote>
 <p><strong>距离原点的曼哈顿距离为 1 组成的点：</strong></p>
-<center><img src="/images/2024/04/manhattan.png" alt="曼哈顿"></center>
+<center><img src="/images/2024/04/manhattan.png" alt="曼哈顿" loading="lazy" decoding="async" width="492" height="487"></center>
 
 <h2 id="切比雪夫距离"><a href="#切比雪夫距离" class="headerlink" title="切比雪夫距离"></a>切比雪夫距离</h2><p>定义两个点 $A(x_1, y_1), B(x_2, y_2)$，则 $A, B$ 之间的切比雪夫距离为：</p>
 <p>$$<br>d(A, B) = \max ( |x_1 - x_2|, |y_1 - y_2| )<br>$$</p>
 <p><strong>距离原点的切比雪夫距离为 1 组成的点：</strong></p>
-<center><img src="/images/2024/04/chebyshev.png" alt="切比雪夫"></center>
+<center><img src="/images/2024/04/chebyshev.png" alt="切比雪夫" loading="lazy" decoding="async" width="501" height="489"></center>
 
 <h2 id="转换"><a href="#转换" class="headerlink" title="转换"></a>转换</h2><h3 id="曼哈顿转切比雪夫"><a href="#曼哈顿转切比雪夫" class="headerlink" title="曼哈顿转切比雪夫"></a>曼哈顿转切比雪夫</h3><p>将代表曼哈顿距离的正方形绕原点逆时针旋转 $\frac{\pi}{4}$，发现两个正方形是相似的，只需要把代表曼哈顿距离的正方形扩大 $\sqrt{2}$ 倍。</p>
 <p>发现原来在代表曼哈顿距离的正方形的四条边上的点 $A(x,y)$ 的坐标由旋转之后变为了<br>$$(x * \cos{\frac{\pi}{4}}-y * \sin{\frac{\pi}{4}}, y * \cos{\frac{\pi}{4}} + x * \sin{\frac{\pi}{4}})$$<br>然后扩大后变为<br>$$A^\prime(\sqrt{2}(x * \cos{\frac{\pi}{4}}-y * \sin{\frac{\pi}{4}}), \sqrt{2}(y * \cos{\frac{\pi}{4}} + x * \sin{\frac{\pi}{4}})) \to A^\prime (x-y, x+y)$$<br>这里的旋转事实上可以理解为坐标轴的旋转。</p>
