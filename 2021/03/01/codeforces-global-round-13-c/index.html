@@ -46,14 +46,31 @@
 
 
     <!-- styles -->
-    <link rel="preconnect" href="https://cdn.jujimeizuo.cn" crossorigin>
     
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css"></noscript>
-    
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css"></noscript>
-    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/regular-483ea36f6a540cd9.woff2" crossorigin>
+    <style>
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/regular-483ea36f6a540cd9.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/bold-61e542c4593dafde.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+      @font-face { font-family: "Blog WenKai"; src: url("/fonts/home-544d5458f9562bd3.woff2") format("woff2"); font-display: swap; }
+    </style>
+    <link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css"></noscript>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          const sw = navigator.serviceWorker;
+          const firstVisit = !sw.controller;
+          sw.register('/font-cache.js').then(async function () {
+            if (!firstVisit) return;
+            const registration = await sw.ready;
+            await document.fonts.ready;
+            const urls = performance.getEntriesByType('resource').map(entry => entry.name)
+              .filter(url => url.startsWith(registration.scope + 'fonts/'));
+            registration.active.postMessage({ type: 'cache-fonts', urls });
+          }).catch(error => console.warn('Font cache unavailable', error));
+        }, { once: true });
+      }
+    </script>
     
 <link rel="stylesheet" href="/css/style.css">
 
@@ -84,25 +101,27 @@
   <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
-  <span id="menu">
-    <span id="nav">
-      <ul>
-        <!--
-       --><li><a href="/">Home</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-     --><!--
-       --><li><a href="/archives/">Writing</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-     --><!--
-       --><li><a href="/search/">Search</a></li><!--
-     -->
-      </ul>
-    </span>
-    <br/>
+  <div id="menu">
+    <nav id="nav" aria-label="Main">
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
+    </nav>
     <span id="actions">
       <ul>
         
@@ -142,7 +161,7 @@
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E6%84%8F"><span class="toc-number">1.</span> <span class="toc-text">题意</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%9D%E8%B7%AF"><span class="toc-number">2.</span> <span class="toc-text">思路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Code"><span class="toc-number">3.</span> <span class="toc-text">Code</span></a></li></ol>
       </div>
     
-  </span>
+  </div>
 </div>
 
     
@@ -248,21 +267,18 @@
   <div id="footer-post">
 
     <div id="nav-footer" style="display: none">
-      <ul>
-        
-          <li><a href="/">Home</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li>
-        
-          <li><a href="/archives/">Writing</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li>
-        
-          <li><a href="/search/">Search</a></li>
-        
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+</ul>
     </div>
 
     
@@ -290,7 +306,14 @@
     </div>
 
     <div id="actions-footer">
-        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+
+        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
         
           <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
         
@@ -314,21 +337,24 @@
   </div>
   <div class="footer-right">
     <nav>
-      <ul>
-        <!--
-      --><li><a href="/">Home</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-    --><!--
-      --><li><a href="/archives/">Writing</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-    --><!--
-      --><li><a href="/search/">Search</a></li><!--
-    -->
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
       <ul>
         
           <!-- 不蒜子统计 -->
@@ -362,7 +388,10 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
 
 
-    <!-- jquery -->
+    
+<script src="/js/navigation.js"></script>
+
+<!-- jquery -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
 

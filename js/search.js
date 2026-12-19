@@ -29,14 +29,18 @@ var searchFunc = function(path, searchId, contentId) {
   input.dataset.searchInitialized = "true";
 
   var status = document.getElementById('search-status');
+  var clear = document.getElementById('search-clear');
   var retry = document.getElementById('search-retry');
   var data = null;
   var loading = false;
   var timer;
   var composing = false;
 
-  function setStatus(state) {
-    if (status) status.textContent = state ? status.dataset[state] : '';
+  function setStatus(state, count) {
+    if (status) {
+      var message = status.dataset[state] || '';
+      status.textContent = count ? message.replace('{count}', count) : message;
+    }
     if (retry) retry.hidden = state !== 'error';
     results.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
   }
@@ -83,8 +87,8 @@ var searchFunc = function(path, searchId, contentId) {
     matches.sort(function(a, b) {
       return b.titleHits - a.titleHits || b.hits - a.hits;
     });
-    setStatus(matches.length ? '' : 'empty');
-    if (!matches.length) return;
+    if (!matches.length) { setStatus('empty'); return; }
+    setStatus(matches.length === 1 ? 'single' : 'multiple', matches.length);
     var list = document.createElement('ul');
     list.className = 'search-result-list';
     matches.forEach(function(match) {
@@ -139,21 +143,43 @@ var searchFunc = function(path, searchId, contentId) {
     });
   }
 
-  input.addEventListener('focus', load);
-  input.addEventListener('input', function() {
+  function updateQuery(immediate) {
     clearTimeout(timer);
-    if (!composing) {
-      load();
-      timer = setTimeout(search, 150);
+    if (clear) clear.hidden = !input.value;
+    if (composing) return;
+    if (!input.value.trim()) {
+      results.textContent = '';
+      setStatus('');
+      return;
     }
+    load();
+    if (!data) return; // The pending request searches the latest query on completion.
+    if (immediate) search();
+    else timer = setTimeout(search, 150);
+  }
+
+  function clearQuery() {
+    input.value = '';
+    updateQuery(true);
+    input.focus();
+  }
+
+  if (clear) {
+    clear.hidden = !input.value;
+    clear.addEventListener('click', clearQuery);
+  }
+  input.addEventListener('keydown', function(event) {
+    if (event.key !== 'Escape' || event.isComposing || composing || !input.value) return;
+    event.preventDefault();
+    clearQuery();
   });
+  input.addEventListener('focus', load);
+  input.addEventListener('input', function() { updateQuery(false); });
   input.addEventListener('compositionstart', function() { composing = true; clearTimeout(timer); });
-  input.addEventListener('compositionend', function() { composing = false; load(); search(); });
+  input.addEventListener('compositionend', function() { composing = false; updateQuery(true); });
   if (input.form) input.form.addEventListener('submit', function(event) {
     event.preventDefault();
-    clearTimeout(timer);
-    load();
-    search();
+    updateQuery(true);
   });
   if (retry) retry.addEventListener('click', load);
   if (document.activeElement === input || input.value.trim()) load();

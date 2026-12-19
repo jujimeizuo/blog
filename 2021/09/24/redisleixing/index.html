@@ -119,14 +119,31 @@
 
 
     <!-- styles -->
-    <link rel="preconnect" href="https://cdn.jujimeizuo.cn" crossorigin>
     
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css"></noscript>
-    
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css"></noscript>
-    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/regular-483ea36f6a540cd9.woff2" crossorigin>
+    <style>
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/regular-483ea36f6a540cd9.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/bold-61e542c4593dafde.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+      @font-face { font-family: "Blog WenKai"; src: url("/fonts/home-544d5458f9562bd3.woff2") format("woff2"); font-display: swap; }
+    </style>
+    <link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css"></noscript>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          const sw = navigator.serviceWorker;
+          const firstVisit = !sw.controller;
+          sw.register('/font-cache.js').then(async function () {
+            if (!firstVisit) return;
+            const registration = await sw.ready;
+            await document.fonts.ready;
+            const urls = performance.getEntriesByType('resource').map(entry => entry.name)
+              .filter(url => url.startsWith(registration.scope + 'fonts/'));
+            registration.active.postMessage({ type: 'cache-fonts', urls });
+          }).catch(error => console.warn('Font cache unavailable', error));
+        }, { once: true });
+      }
+    </script>
     
 <link rel="stylesheet" href="/css/style.css">
 
@@ -146,25 +163,27 @@
   <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
-  <span id="menu">
-    <span id="nav">
-      <ul>
-        <!--
-       --><li><a href="/">Home</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-     --><!--
-       --><li><a href="/archives/">Writing</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-     --><!--
-       --><li><a href="/search/">Search</a></li><!--
-     -->
-      </ul>
-    </span>
-    <br/>
+  <div id="menu">
+    <nav id="nav" aria-label="Main">
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
+    </nav>
     <span id="actions">
       <ul>
         
@@ -204,7 +223,7 @@
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-NoSQL"><span class="toc-number">1.</span> <span class="toc-text">1. NoSQL</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1-%E5%8D%95%E6%9C%BAMysql%E6%97%B6%E4%BB%A3"><span class="toc-number">1.0.1.</span> <span class="toc-text">1.1 单机Mysql时代</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2-Memcached-%E7%BC%93%E5%AD%98-Mysql-%E5%9E%82%E7%9B%B4%E6%8B%86%E5%88%86%EF%BC%88%E8%AF%BB%E5%86%99%E5%88%86%E7%A6%BB%EF%BC%89"><span class="toc-number">1.0.2.</span> <span class="toc-text">1.2 Memcached(缓存) + Mysql + 垂直拆分（读写分离）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3-%E5%88%86%E5%BA%93%E5%88%86%E8%A1%A8-%E6%B0%B4%E5%B9%B3%E6%8B%86%E5%88%86-Mysql%E9%9B%86%E7%BE%A4"><span class="toc-number">1.0.3.</span> <span class="toc-text">1.3 分库分表 + 水平拆分 + Mysql集群</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4-%E5%A6%82%E4%BB%8A%E6%9C%80%E8%BF%91%E7%9A%84%E5%B9%B4%E4%BB%A3"><span class="toc-number">1.0.4.</span> <span class="toc-text">1.4 如今最近的年代</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AFNoSQL"><span class="toc-number">2.</span> <span class="toc-text">2. 为什么是NoSQL</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-NoSQL%E7%9A%84%E5%9B%9B%E5%A4%A7%E5%88%86%E7%B1%BB"><span class="toc-number">3.</span> <span class="toc-text">3. NoSQL的四大分类</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#3-1-%E9%94%AE%E5%80%BC-Key-Value-%E5%AD%98%E5%82%A8%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-number">3.0.1.</span> <span class="toc-text">3.1 键值(Key-Value)存储数据库</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-2-%E5%88%97%E5%AD%98%E5%82%A8%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-number">3.0.2.</span> <span class="toc-text">3.2 列存储数据库</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-3-%E6%96%87%E6%A1%A3%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-number">3.0.3.</span> <span class="toc-text">3.3 文档型数据库</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-4-%E5%9B%BE%E5%BD%A2-Graph-%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-number">3.0.4.</span> <span class="toc-text">3.4 图形(Graph)数据库</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-NoSQL%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-number">4.</span> <span class="toc-text">4. NoSQL应用场景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BB%80%E4%B9%88%E6%98%AFRedis"><span class="toc-number">5.</span> <span class="toc-text">5. 什么是Redis</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-Redis%E7%89%B9%E7%82%B9"><span class="toc-number">6.</span> <span class="toc-text">6. Redis特点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Ridis%E5%AE%89%E8%A3%85"><span class="toc-number">7.</span> <span class="toc-text">7. Ridis安装</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-redis%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="toc-number">8.</span> <span class="toc-text">8. redis常用命令</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#8-1-set-get%E5%91%BD%E4%BB%A4%EF%BC%8C%E5%AD%98%E5%80%BC%EF%BC%8C%E5%8F%96%E5%80%BC"><span class="toc-number">8.0.1.</span> <span class="toc-text">8.1 set get命令，存值，取值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-2-%E5%88%87%E6%8D%A2%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8Credis%E9%BB%98%E8%AE%A4%E6%9C%8916%E4%B8%AA%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8C%E9%BB%98%E8%AE%A4%E4%BD%BF%E7%94%A80%E5%8F%B7%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8C%E5%8F%AF%E4%BB%A5%E9%80%9A%E8%BF%87select%E5%88%87%E6%8D%A2"><span class="toc-number">8.0.2.</span> <span class="toc-text">8.2 切换数据库，redis默认有16个数据库，默认使用0号数据库，可以通过select切换</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-3-%E6%B8%85%E7%A9%BA%E5%BD%93%E5%89%8D%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%9Aflushdb-%E6%B8%85%E7%A9%BA%E6%89%80%E6%9C%89%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%9Aflushall"><span class="toc-number">8.0.3.</span> <span class="toc-text">8.3 清空当前数据库：flushdb,清空所有数据库：flushall</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-4-%E6%9F%A5%E8%AF%A2%E6%89%80%E6%9C%89key-keys"><span class="toc-number">8.0.4.</span> <span class="toc-text">8.4 查询所有key: keys*</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-5-%E6%9F%A5%E8%AF%A2%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%A4%A7%E5%B0%8F%EF%BC%9Adbsize"><span class="toc-number">8.0.5.</span> <span class="toc-text">8.5 查询数据库的大小：dbsize</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-6-%E6%9F%A5%E7%9C%8Bkey%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%EF%BC%9Aexists-keyName-%E5%AD%98%E5%9C%A8%E8%BF%94%E5%9B%9E1%EF%BC%8C%E5%90%A6%E5%88%99%E8%BF%94%E5%9B%9E0"><span class="toc-number">8.0.6.</span> <span class="toc-text">8.6 查看key是否存在：exists keyName,存在返回1，否则返回0</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-7-%E7%A7%BB%E9%99%A4Key-move-keyName-1"><span class="toc-number">8.0.7.</span> <span class="toc-text">8.7 移除Key: move keyName 1</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-8-%E4%B8%BAkey%E8%AE%BE%E7%BD%AE%E8%BF%87%E6%9C%9F%E6%97%B6%E9%97%B4-expire-keyName-timeout"><span class="toc-number">8.0.8.</span> <span class="toc-text">8.8 为key设置过期时间: expire keyName timeout</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-9-%E6%9F%A5%E7%9C%8Bkey%E7%9A%84%E5%89%A9%E4%BD%99%E5%AD%98%E6%B4%BB%E6%97%B6%E9%97%B4%EF%BC%9Attl-keyName"><span class="toc-number">8.0.9.</span> <span class="toc-text">8.9 查看key的剩余存活时间：ttl keyName</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#8-10-%E6%9F%A5%E7%9C%8Bkey%E7%9A%84%E7%B1%BB%E5%9E%8B%EF%BC%9Atype-keyName"><span class="toc-number">8.0.10.</span> <span class="toc-text">8.10 查看key的类型：type keyName</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-String%E8%AF%A6%E8%A7%A3"><span class="toc-number">9.</span> <span class="toc-text">9. String详解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#9-1-strlen-%E6%B1%82value%E7%9A%84%E9%95%BF%E5%BA%A6%EF%BC%8Cappend%EF%BC%9A%E8%BF%BD%E5%8A%A0"><span class="toc-number">9.0.1.</span> <span class="toc-text">9.1 strlen:求value的长度，append：追加</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-2-%E8%87%AA%E5%A2%9E-%E8%87%AA%E5%87%8F%E6%93%8D%E4%BD%9C%EF%BC%9Aincr-incrby-decr-decrby"><span class="toc-number">9.0.2.</span> <span class="toc-text">9.2 自增,自减操作：incr incrby decr decrby</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-3-%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E8%8C%83%E5%9B%B4%E6%93%8D%E4%BD%9C%EF%BC%9Agetrange-setrange"><span class="toc-number">9.0.3.</span> <span class="toc-text">9.3 字符串的范围操作：getrange,setrange</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-4-%E8%AE%BE%E7%BD%AE%E8%BF%87%E6%9C%9F%E6%97%B6%E9%97%B4%EF%BC%9Asetex%EF%BC%88%E5%A6%82%E6%9E%9C%E5%AD%98%E5%9C%A8Key%E5%88%99%E8%A6%86%E7%9B%96%EF%BC%8C%E4%B8%8D%E5%AD%98%E5%9C%A8%E5%88%99%E5%88%9B%E5%BB%BA%EF%BC%89%EF%BC%8Csetnx-%E5%A6%82%E6%9E%9C%E4%B8%8D%E5%AD%98%E5%9C%A8%E5%B0%B1%E8%AE%BE%E7%BD%AE"><span class="toc-number">9.0.4.</span> <span class="toc-text">9.4 设置过期时间：setex（如果存在Key则覆盖，不存在则创建），setnx(如果不存在就设置)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-5-%E6%89%B9%E9%87%8F%E8%AE%BE%E7%BD%AE%E5%92%8C%E8%8E%B7%E5%8F%96%E5%80%BC%EF%BC%9Amset-mget-msetnx-%E6%93%8D%E4%BD%9C%E4%B8%BA%E5%8E%9F%E5%AD%90%E6%80%A7%EF%BC%8C%E8%A6%81%E4%B9%88%E9%83%BD%E6%88%90%E5%8A%9F%EF%BC%8C%E8%A6%81%E4%B9%88%E9%83%BD%E5%A4%B1%E8%B4%A5"><span class="toc-number">9.0.5.</span> <span class="toc-text">9.5 批量设置和获取值：mset,mget, msetnx(操作为原子性，要么都成功，要么都失败)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-6-%E5%AD%98%E5%8F%96%E5%AF%B9%E8%B1%A1"><span class="toc-number">9.0.6.</span> <span class="toc-text">9.6 存取对象</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#9-7-%E7%BB%84%E5%90%88%E6%93%8D%E4%BD%9C%EF%BC%9Agetset%E5%85%88%E8%8E%B7%E5%8F%96%E5%86%8D%E8%AE%BE%E7%BD%AE-%E5%A6%82%E6%9E%9C%E4%B8%8D%E5%AD%98%E5%9C%A8%E5%B0%B1%E8%BF%94%E5%9B%9Enil"><span class="toc-number">9.0.7.</span> <span class="toc-text">9.7 组合操作：getset先获取再设置,如果不存在就返回nil</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-list%E8%AF%A6%E8%A7%A3"><span class="toc-number">10.</span> <span class="toc-text">10. list详解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#10-1-%E5%B7%A6%E6%8F%92%EF%BC%9Alpush-%E5%B7%A6%E5%88%A0%EF%BC%9Alpop"><span class="toc-number">10.0.1.</span> <span class="toc-text">10.1 左插：lpush,左删：lpop</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-2-%E5%8F%B3%E6%8F%92%EF%BC%9Arpush-%E5%8F%B3%E5%88%A0%EF%BC%9Arpop"><span class="toc-number">10.0.2.</span> <span class="toc-text">10.2 右插：rpush,右删：rpop</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-3-%E8%8E%B7%E5%8F%96%E5%88%97%E8%A1%A8%E5%85%83%E7%B4%A0%EF%BC%9Alrange"><span class="toc-number">10.0.3.</span> <span class="toc-text">10.3 获取列表元素：lrange</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-4-%E9%80%9A%E8%BF%87%E4%B8%8B%E6%A0%87%E8%8E%B7%E5%8F%96%E5%85%83%E7%B4%A0%EF%BC%9Alindex"><span class="toc-number">10.0.4.</span> <span class="toc-text">10.4 通过下标获取元素：lindex</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-5-%E8%8E%B7%E5%8F%96%E5%88%97%E8%A1%A8%E9%95%BF%E5%BA%A6%EF%BC%9Allen"><span class="toc-number">10.0.5.</span> <span class="toc-text">10.5 获取列表长度：llen</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-6-%E7%A7%BB%E9%99%A4%E5%85%B7%E4%BD%93%E7%9A%84%E5%80%BC%E6%89%80%E5%9C%A8%E7%9A%84%E9%94%AE%E5%80%BC%E5%AF%B9-lrem-%E5%88%97%E8%A1%A8-%E7%A7%BB%E9%99%A4%E5%87%A0%E4%B8%AA-%E7%A7%BB%E9%99%A4%E7%9A%84%E5%85%B7%E4%BD%93value"><span class="toc-number">10.0.6.</span> <span class="toc-text">10.6 移除具体的值所在的键值对:lrem 列表 移除几个 移除的具体value</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-7-%E6%88%AA%E5%8F%96%E6%93%8D%E4%BD%9C%EF%BC%9Altrim-%E5%88%97%E8%A1%A8-%E6%88%AA%E5%8F%96%E7%9A%84%E5%BC%80%E5%A7%8B%E4%B8%8B%E6%A0%87-%E6%88%AA%E5%8F%96%E7%9A%84%E7%BB%93%E6%9D%9F%E4%B8%8B%E6%A0%87"><span class="toc-number">10.0.7.</span> <span class="toc-text">10.7 截取操作：ltrim 列表 截取的开始下标 截取的结束下标</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-8-rpoplpush-%E7%A7%BB%E9%99%A4%E5%88%97%E8%A1%A8%E4%B8%AD%E7%9A%84%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%E5%B9%B6%E5%B0%86%E8%BF%99%E4%B8%AA%E5%85%83%E7%B4%A0%E6%94%BE%E5%88%B0%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E5%88%97%E8%A1%A8%E4%B8%AD"><span class="toc-number">10.0.8.</span> <span class="toc-text">10.8 rpoplpush:移除列表中的最后一个元素并将这个元素放到一个新的列表中</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-9-%E5%88%A4%E6%96%AD%E5%88%97%E8%A1%A8%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%EF%BC%9AEXISTS-list"><span class="toc-number">10.0.9.</span> <span class="toc-text">10.9 判断列表是否存在：EXISTS list</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-10-lset-%E6%9B%B4%E6%96%B0%E5%88%97%E8%A1%A8%E4%B8%AD%E6%8C%87%E5%AE%9A%E4%B8%8B%E6%A0%87%E7%9A%84%E5%85%83%E7%B4%A0%E7%9A%84value-%E5%89%8D%E6%8F%90%E6%98%AF%E8%AF%A5%E4%B8%8B%E6%A0%87%E5%BF%85%E9%A1%BB%E6%9C%89%E5%80%BC%EF%BC%8C%E5%90%A6%E5%88%99%E6%8A%A5%E9%94%99"><span class="toc-number">10.0.10.</span> <span class="toc-text">10.10 lset:更新列表中指定下标的元素的value,前提是该下标必须有值，否则报错</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#10-11-%E5%9C%A8%E5%88%97%E8%A1%A8%E4%B8%AD%E6%8F%92%E5%85%A5%E5%80%BC%EF%BC%9A%E5%89%8D%E6%8F%92%E5%92%8C%E5%90%8E%E6%8F%92%EF%BC%9Alinsert"><span class="toc-number">10.0.11.</span> <span class="toc-text">10.11 在列表中插入值：前插和后插：linsert</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-set%E8%AF%A6%E8%A7%A3"><span class="toc-number">11.</span> <span class="toc-text">11. set详解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#11-1-%E6%B7%BB%E5%8A%A0%EF%BC%9Asadd"><span class="toc-number">11.0.1.</span> <span class="toc-text">11.1 添加：sadd</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-2-%E6%9F%A5%E7%9C%8B%E6%89%80%E6%9C%89-smembers"><span class="toc-number">11.0.2.</span> <span class="toc-text">11.2 查看所有: smembers</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-3-%E6%9F%A5%E8%AF%A2set%E7%9A%84%E5%85%83%E7%B4%A0%E4%B8%AA%E6%95%B0%EF%BC%9Ascard"><span class="toc-number">11.0.3.</span> <span class="toc-text">11.3 查询set的元素个数：scard</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-4-%E5%88%A4%E6%96%ADset%E4%B8%AD%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E6%9F%90%E5%85%83%E7%B4%A0%EF%BC%9Asismember"><span class="toc-number">11.0.4.</span> <span class="toc-text">11.4 判断set中是否存在某元素：sismember</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-5-%E7%A7%BB%E9%99%A4%E6%9F%90%E4%B8%AA%E5%85%83%E7%B4%A0%EF%BC%9Asrem"><span class="toc-number">11.0.5.</span> <span class="toc-text">11.5 移除某个元素：srem</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-6-%E9%9A%8F%E6%9C%BA%E6%8A%BD%E5%8F%96%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%EF%BC%9ASRANDMEMBER"><span class="toc-number">11.0.6.</span> <span class="toc-text">11.6 随机抽取一个元素：SRANDMEMBER</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-7-%E9%9A%8F%E6%9C%BA%E7%A7%BB%E9%99%A4%E4%B8%80%E4%B8%AA%E5%85%83%E7%B4%A0%EF%BC%9Aspop"><span class="toc-number">11.0.7.</span> <span class="toc-text">11.7 随机移除一个元素：spop</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-8-%E5%B0%86%E4%B8%80%E4%B8%AA%E9%9B%86%E5%90%88%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0%E7%A7%BB%E5%8A%A8%E5%88%B0%E5%8F%A6%E4%B8%80%E4%B8%AA%E9%9B%86%E5%90%88%E4%B8%AD%EF%BC%9Asmove"><span class="toc-number">11.0.8.</span> <span class="toc-text">11.8 将一个集合中的元素移动到另一个集合中：smove</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#11-9-%E9%9B%86%E5%90%88%E4%B9%8B%E9%97%B4%E6%B1%82%E4%BA%A4%E5%B9%B6%E8%A1%A5%E9%9B%86%EF%BC%9Asinter-sunite-sdiff"><span class="toc-number">11.0.9.</span> <span class="toc-text">11.9 集合之间求交并补集：sinter sunite sdiff</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B7%AE%E9%9B%86sdiff"><span class="toc-number">11.1.</span> <span class="toc-text">差集sdiff</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%A4%E9%9B%86sinter"><span class="toc-number">11.2.</span> <span class="toc-text">交集sinter</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B9%B6%E9%9B%86sunion"><span class="toc-number">11.3.</span> <span class="toc-text">并集sunion</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-hash%E8%AF%A6%E8%A7%A3"><span class="toc-number">12.</span> <span class="toc-text">12. hash详解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#12-1-%E5%90%91hash%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%80%BC%EF%BC%9Ahset"><span class="toc-number">12.0.1.</span> <span class="toc-text">12.1 向hash中添加值：hset</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-2-%E5%BE%97%E5%88%B0hash%E4%B8%AD%E7%9A%84%E6%8C%87%E5%AE%9Afiled%E7%9A%84%E5%80%BC%EF%BC%9Ahget"><span class="toc-number">12.0.2.</span> <span class="toc-text">12.2 得到hash中的指定filed的值：hget</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-3-%E5%BE%97%E5%88%B0hash%E4%B8%AD%E7%9A%84%E6%89%80%E6%9C%89%E5%80%BC-hgetall"><span class="toc-number">12.0.3.</span> <span class="toc-text">12.3 得到hash中的所有值:hgetall</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-4-%E6%89%B9%E9%87%8F%E6%B7%BB%E5%8A%A0%E5%92%8C%E8%8E%B7%E5%8F%96%EF%BC%9Ahmset-hmget"><span class="toc-number">12.0.4.</span> <span class="toc-text">12.4 批量添加和获取：hmset hmget</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-5-%E5%88%A0%E9%99%A4%E6%8C%87%E5%AE%9A%E7%9A%84%E5%AD%97%E6%AE%B5%EF%BC%9Ahdel"><span class="toc-number">12.0.5.</span> <span class="toc-text">12.5 删除指定的字段：hdel</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-6-%E8%8E%B7%E5%8F%96hash%E7%9A%84%E5%AD%97%E6%AE%B5%E9%95%BF%E5%BA%A6%EF%BC%9Ahlen"><span class="toc-number">12.0.6.</span> <span class="toc-text">12.6 获取hash的字段长度：hlen</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-7-%E5%88%A4%E6%96%ADhash%E4%B8%AD%E7%9A%84%E5%AD%97%E6%AE%B5%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%EF%BC%9Ahexist"><span class="toc-number">12.0.7.</span> <span class="toc-text">12.7 判断hash中的字段是否存在：hexist</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-8-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E7%9A%84key-%E5%AD%97%E6%AE%B5-hkeys-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E7%9A%84value%EF%BC%9Ahvals"><span class="toc-number">12.0.8.</span> <span class="toc-text">12.8 获取所有的key(字段)hkeys,获取所有的value：hvals</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#12-9-%E6%8C%87%E5%AE%9A%E5%A2%9E%E9%87%8F%EF%BC%9Ahincrby"><span class="toc-number">12.0.9.</span> <span class="toc-text">12.9 指定增量：hincrby</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-Zset%E8%AF%A6%E8%A7%A3"><span class="toc-number">13.</span> <span class="toc-text">13. Zset详解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#13-1-%E6%B7%BB%E5%8A%A0%E6%95%B0%E6%8D%AE%EF%BC%9Azadd"><span class="toc-number">13.0.1.</span> <span class="toc-text">13.1 添加数据：zadd</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#13-2-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E5%80%BC-%E6%8C%89%E7%85%A7%E7%B4%A2%E5%BC%95%E8%8E%B7%E5%8F%96%EF%BC%9Azrange"><span class="toc-number">13.0.2.</span> <span class="toc-text">13.2 获取所有值,按照索引获取：zrange</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#13-3-%E8%8E%B7%E5%8F%96%E6%89%80%E6%9C%89%E5%80%BC%EF%BC%8C%E6%8C%89%E7%85%A7score%E8%8E%B7%E5%8F%96%EF%BC%9Azrangebyscore"><span class="toc-number">13.0.3.</span> <span class="toc-text">13.3 获取所有值，按照score获取：zrangebyscore</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#13-4-%E7%A7%BB%E9%99%A4%E5%85%83%E7%B4%A0%EF%BC%9Azrem"><span class="toc-number">13.0.4.</span> <span class="toc-text">13.4 移除元素：zrem</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#13-5-%E5%BE%97%E5%88%B0%E5%85%83%E7%B4%A0%E7%9A%84%E4%B8%AA%E6%95%B0-zcard"><span class="toc-number">13.0.5.</span> <span class="toc-text">13.5 得到元素的个数:zcard</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#13-6-%E8%8E%B7%E5%8F%96%E6%8C%87%E5%AE%9A%E5%8C%BA%E9%97%B4%E7%9A%84%E6%88%90%E5%91%98%E6%95%B0%E9%87%8F%EF%BC%9Azcount"><span class="toc-number">13.0.6.</span> <span class="toc-text">13.6 获取指定区间的成员数量：zcount</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#14-geospatial"><span class="toc-number">14.</span> <span class="toc-text">14. geospatial</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-bitmaps"><span class="toc-number">15.</span> <span class="toc-text">15. bitmaps</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#15-1-%E5%AD%98%E5%82%A8%E6%95%B0%E6%8D%AE%EF%BC%9Asetbit"><span class="toc-number">15.0.1.</span> <span class="toc-text">15.1 存储数据：setbit</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#15-2-%E8%8E%B7%E5%8F%96%E6%8C%87%E5%AE%9A%E4%B8%8B%E6%A0%87%E7%9A%84%E5%80%BC%EF%BC%9Agetbit"><span class="toc-number">15.0.2.</span> <span class="toc-text">15.2 获取指定下标的值：getbit</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#15-3-%E7%BB%9F%E8%AE%A1bitmap%E4%B8%AD1%E7%9A%84%E4%BD%8D%E6%95%B0%EF%BC%9Abitcount"><span class="toc-number">15.0.3.</span> <span class="toc-text">15.3 统计bitmap中1的位数：bitcount</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#16-hyperloglogs"><span class="toc-number">16.</span> <span class="toc-text">16. hyperloglogs</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#16-1-%E6%B7%BB%E5%8A%A0%EF%BC%9Apfadd"><span class="toc-number">16.0.1.</span> <span class="toc-text">16.1 添加：pfadd</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#16-2-%E8%AE%A1%E6%95%B0%EF%BC%9Apfcount"><span class="toc-number">16.0.2.</span> <span class="toc-text">16.2 计数：pfcount</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#16-3-%E5%90%88%E5%B9%B6%EF%BC%9Apfmerge"><span class="toc-number">16.0.3.</span> <span class="toc-text">16.3 合并：pfmerge</span></a></li></ol></li></ol></li></ol>
       </div>
     
-  </span>
+  </div>
 </div>
 
     
@@ -444,21 +463,18 @@
   <div id="footer-post">
 
     <div id="nav-footer" style="display: none">
-      <ul>
-        
-          <li><a href="/">Home</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li>
-        
-          <li><a href="/archives/">Writing</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li>
-        
-          <li><a href="/search/">Search</a></li>
-        
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+</ul>
     </div>
 
     
@@ -486,7 +502,14 @@
     </div>
 
     <div id="actions-footer">
-        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+
+        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
         
           <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
         
@@ -510,21 +533,24 @@
   </div>
   <div class="footer-right">
     <nav>
-      <ul>
-        <!--
-      --><li><a href="/">Home</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-    --><!--
-      --><li><a href="/archives/">Writing</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-    --><!--
-      --><li><a href="/search/">Search</a></li><!--
-    -->
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
       <ul>
         
           <!-- 不蒜子统计 -->
@@ -558,7 +584,10 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
 
 
-    <!-- jquery -->
+    
+<script src="/js/navigation.js"></script>
+
+<!-- jquery -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
 

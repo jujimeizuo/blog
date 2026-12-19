@@ -63,14 +63,31 @@
 
 
     <!-- styles -->
-    <link rel="preconnect" href="https://cdn.jujimeizuo.cn" crossorigin>
     
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css"></noscript>
-    
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css"></noscript>
-    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/regular-483ea36f6a540cd9.woff2" crossorigin>
+    <style>
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/regular-483ea36f6a540cd9.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/bold-61e542c4593dafde.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+      @font-face { font-family: "Blog WenKai"; src: url("/fonts/home-544d5458f9562bd3.woff2") format("woff2"); font-display: swap; }
+    </style>
+    <link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css"></noscript>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          const sw = navigator.serviceWorker;
+          const firstVisit = !sw.controller;
+          sw.register('/font-cache.js').then(async function () {
+            if (!firstVisit) return;
+            const registration = await sw.ready;
+            await document.fonts.ready;
+            const urls = performance.getEntriesByType('resource').map(entry => entry.name)
+              .filter(url => url.startsWith(registration.scope + 'fonts/'));
+            registration.active.postMessage({ type: 'cache-fonts', urls });
+          }).catch(error => console.warn('Font cache unavailable', error));
+        }, { once: true });
+      }
+    </script>
     
 <link rel="stylesheet" href="/css/style.css">
 
@@ -90,25 +107,27 @@
   <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
-  <span id="menu">
-    <span id="nav">
-      <ul>
-        <!--
-       --><li><a href="/">Home</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-     --><!--
-       --><li><a href="/archives/">Writing</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-     --><!--
-       --><li><a href="/search/">Search</a></li><!--
-     -->
-      </ul>
-    </span>
-    <br/>
+  <div id="menu">
+    <nav id="nav" aria-label="Main">
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
+    </nav>
     <span id="actions">
       <ul>
         
@@ -148,7 +167,7 @@
         <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#6-1-DCT%E5%8F%98%E6%8D%A2"><span class="toc-number">1.</span> <span class="toc-text">6.1 DCT变换</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-1-%E4%B8%80%E7%BB%B4DCT%E5%8F%98%E6%8D%A2"><span class="toc-number"></span> <span class="toc-text">6.1.1 一维DCT变换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-2-%E4%BA%8C%E7%BB%B4DCT%E5%8F%98%E6%8D%A2"><span class="toc-number"></span> <span class="toc-text">6.1.2 二维DCT变换</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#6-2-%E5%9B%BE%E5%83%8F%E7%BC%96%E7%A0%81%E5%9F%BA%E7%A1%80"><span class="toc-number">1.</span> <span class="toc-text">6.2 图像编码基础</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-1-%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="toc-number"></span> <span class="toc-text">6.2.1 图像压缩的基本概念</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89%EF%BC%9A-%E5%87%8F%E5%B0%91%E8%A1%A8%E7%A4%BA%E5%9B%BE%E5%83%8F%E7%9A%84%E6%95%B0%E6%8D%AE%E9%87%8F"><span class="toc-number">1.</span> <span class="toc-text">定义： 减少表示图像的数据量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%BE%E5%83%8F%E4%BF%A1%E6%81%AF%E5%8F%AF%E4%BB%A5%E5%8E%8B%E7%BC%A9%E7%9A%84%E6%A0%B9%E6%8D%AE"><span class="toc-number">2.</span> <span class="toc-text">图像信息可以压缩的根据</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-2-%E5%9B%BE%E5%83%8F%E7%BC%96%E7%A0%81%E6%A8%A1%E5%9E%8B"><span class="toc-number"></span> <span class="toc-text">6.2.2 图像编码模型</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#6-3-%E9%9C%8D%E5%A4%AB%E6%9B%BC%E7%A0%81"><span class="toc-number">1.</span> <span class="toc-text">6.3 霍夫曼码</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-1-%E6%A6%82%E5%BF%B5"><span class="toc-number"></span> <span class="toc-text">6.3.1 概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-2-%E7%BC%96%E7%A0%81%E8%BF%87%E7%A8%8B"><span class="toc-number"></span> <span class="toc-text">6.3.2 编码过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-3-%E9%9C%8D%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81"><span class="toc-number"></span> <span class="toc-text">6.3.3 霍夫曼编码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-4-%E9%9C%8D%E5%A4%AB%E6%9B%BC%E8%AF%91%E7%A0%81"><span class="toc-number"></span> <span class="toc-text">6.3.4 霍夫曼译码</span></a>
       </div>
     
-  </span>
+  </div>
 </div>
 
     
@@ -283,21 +302,18 @@
   <div id="footer-post">
 
     <div id="nav-footer" style="display: none">
-      <ul>
-        
-          <li><a href="/">Home</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li>
-        
-          <li><a href="/archives/">Writing</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li>
-        
-          <li><a href="/search/">Search</a></li>
-        
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+</ul>
     </div>
 
     
@@ -325,7 +341,14 @@
     </div>
 
     <div id="actions-footer">
-        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+
+        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
         
           <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
         
@@ -349,21 +372,24 @@
   </div>
   <div class="footer-right">
     <nav>
-      <ul>
-        <!--
-      --><li><a href="/">Home</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-    --><!--
-      --><li><a href="/archives/">Writing</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-    --><!--
-      --><li><a href="/search/">Search</a></li><!--
-    -->
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
       <ul>
         
           <!-- 不蒜子统计 -->
@@ -397,7 +423,10 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
 
 
-    <!-- jquery -->
+    
+<script src="/js/navigation.js"></script>
+
+<!-- jquery -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
 

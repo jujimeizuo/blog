@@ -13,18 +13,10 @@ if (!!$.prototype.justifiedGallery) {
 $(document).ready(function() {
 
   /**
-   * Shows the responsive navigation menu on mobile.
-   */
-  $("#header > #nav > ul > .icon").click(function() {
-    $("#header > #nav > ul").toggleClass("responsive");
-  });
-
-
-  /**
    * Controls the different versions of  the menu in blog post articles 
    * for Desktop, tablet and mobile.
    */
-  if ($(".post").length) {
+  if ($("#header-post").length) {
     var menu = $("#menu");
     var nav = $("#menu > #nav");
     var menuIcon = $("#menu-icon, #menu-icon-tablet");

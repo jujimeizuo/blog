@@ -101,14 +101,31 @@
 
 
     <!-- styles -->
-    <link rel="preconnect" href="https://cdn.jujimeizuo.cn" crossorigin>
     
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/maple/maplemono.css"></noscript>
-    
-      <link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css" media="print" onload="this.media='all'">
-      <noscript><link rel="stylesheet" href="https://cdn.jujimeizuo.cn/lxgw/lxgwscreen.css"></noscript>
-    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/regular-483ea36f6a540cd9.woff2" crossorigin>
+    <style>
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/regular-483ea36f6a540cd9.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/bold-61e542c4593dafde.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+      @font-face { font-family: "Blog WenKai"; src: url("/fonts/home-544d5458f9562bd3.woff2") format("woff2"); font-display: swap; }
+    </style>
+    <link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css"></noscript>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          const sw = navigator.serviceWorker;
+          const firstVisit = !sw.controller;
+          sw.register('/font-cache.js').then(async function () {
+            if (!firstVisit) return;
+            const registration = await sw.ready;
+            await document.fonts.ready;
+            const urls = performance.getEntriesByType('resource').map(entry => entry.name)
+              .filter(url => url.startsWith(registration.scope + 'fonts/'));
+            registration.active.postMessage({ type: 'cache-fonts', urls });
+          }).catch(error => console.warn('Font cache unavailable', error));
+        }, { once: true });
+      }
+    </script>
     
 <link rel="stylesheet" href="/css/style.css">
 
@@ -128,25 +145,27 @@
   <a id="menu-icon" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fa-solid fa-bars fa-lg"></i></a>
   <a id="top-icon-tablet" href="#" aria-label="Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
-  <span id="menu">
-    <span id="nav">
-      <ul>
-        <!--
-       --><li><a href="/">Home</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-     --><!--
-       --><li><a href="/archives/">Writing</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-     --><!--
-       --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-     --><!--
-       --><li><a href="/search/">Search</a></li><!--
-     -->
-      </ul>
-    </span>
-    <br/>
+  <div id="menu">
+    <nav id="nav" aria-label="Main">
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
+    </nav>
     <span id="actions">
       <ul>
         
@@ -186,7 +205,7 @@
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#5-1-%E6%9C%89%E7%AC%A6%E5%8F%B7%E6%95%B0"><span class="toc-number">1.</span> <span class="toc-text">5.1 有符号数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-1-%E5%8E%9F%E7%A0%81%E8%A1%A8%E7%A4%BA%E6%B3%95"><span class="toc-number">1.1.</span> <span class="toc-text">5.1.1 原码表示法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%95%B4%E6%95%B0%E5%8E%9F%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.1.1.</span> <span class="toc-text">整数原码定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%8F%E6%95%B0%E5%8E%9F%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.1.2.</span> <span class="toc-text">小数原码定义</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-2-%E8%A1%A5%E7%A0%81%E8%A1%A8%E7%A4%BA%E6%B3%95"><span class="toc-number">1.2.</span> <span class="toc-text">5.1.2 补码表示法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E6%95%B0%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-number">1.2.1.</span> <span class="toc-text">补数的概念</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%95%B4%E6%95%B0%E8%A1%A5%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.2.2.</span> <span class="toc-text">整数补码定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%8F%E6%95%B0%E8%A1%A5%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.2.3.</span> <span class="toc-text">小数补码定义</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-3-%E5%8F%8D%E7%A0%81%E8%A1%A8%E7%A4%BA%E6%B3%95"><span class="toc-number">1.3.</span> <span class="toc-text">5.1.3 反码表示法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%95%B4%E6%95%B0%E5%8F%8D%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.3.1.</span> <span class="toc-text">整数反码定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%8F%E6%95%B0%E5%8F%8D%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.3.2.</span> <span class="toc-text">小数反码定义</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-4-%E7%A7%BB%E7%A0%81%E8%A1%A8%E7%A4%BA%E6%B3%95"><span class="toc-number">1.4.</span> <span class="toc-text">5.1.4 移码表示法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%A7%BB%E7%A0%81%E5%AE%9A%E4%B9%89"><span class="toc-number">1.4.1.</span> <span class="toc-text">移码定义</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2-%E6%95%B0%E7%9A%84%E5%AE%9A%E7%82%B9%E8%A1%A8%E7%A4%BA%E5%92%8C%E6%B5%AE%E7%82%B9%E8%A1%A8%E7%A4%BA"><span class="toc-number">2.</span> <span class="toc-text">5.2 数的定点表示和浮点表示</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-1-%E5%AE%9A%E7%82%B9%E8%A1%A8%E7%A4%BA"><span class="toc-number">2.1.</span> <span class="toc-text">5.2.1 定点表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-2-%E6%B5%AE%E7%82%B9%E8%A1%A8%E7%A4%BA"><span class="toc-number">2.2.</span> <span class="toc-text">5.2.2 浮点表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-3-%E6%B5%AE%E7%82%B9%E6%95%B0%E7%9A%84%E8%A1%A8%E7%A4%BA%E5%BD%A2%E5%BC%8F"><span class="toc-number">2.3.</span> <span class="toc-text">5.2.3 浮点数的表示形式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-4-%E6%B5%AE%E7%82%B9%E6%95%B0%E7%9A%84%E8%A1%A8%E7%A4%BA%E8%8C%83%E5%9B%B4"><span class="toc-number">2.4.</span> <span class="toc-text">5.2.4 浮点数的表示范围</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-4-%E6%B5%AE%E7%82%B9%E6%95%B0%E7%9A%84%E8%A7%84%E6%A0%BC%E5%8C%96"><span class="toc-number">2.5.</span> <span class="toc-text">5.2.4 浮点数的规格化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-3-%E5%AE%9A%E7%82%B9%E6%95%B0%E5%92%8C%E6%B5%AE%E7%82%B9%E6%95%B0%E7%9A%84%E6%AF%94%E8%BE%83"><span class="toc-number">3.</span> <span class="toc-text">5.3 定点数和浮点数的比较</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-4-IEEE-754%E6%A0%87%E5%87%86"><span class="toc-number">4.</span> <span class="toc-text">5.4 IEEE 754标准</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-5-%E5%AE%9A%E7%82%B9%E8%BF%90%E7%AE%97"><span class="toc-number">5.</span> <span class="toc-text">5.5 定点运算</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-1-%E7%A7%BB%E4%BD%8D%E8%BF%90%E7%AE%97"><span class="toc-number">5.1.</span> <span class="toc-text">5.5.1 移位运算</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%A7%BB%E4%BD%8D%E7%9A%84%E6%84%8F%E4%B9%89"><span class="toc-number">5.1.1.</span> <span class="toc-text">移位的意义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AE%97%E6%95%B0%E7%A7%BB%E4%BD%8D%E7%9A%84%E8%A7%84%E5%88%99"><span class="toc-number">5.1.2.</span> <span class="toc-text">算数移位的规则</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AE%97%E6%95%B0%E7%A7%BB%E4%BD%8D%E5%92%8C%E9%80%BB%E8%BE%91%E7%A7%BB%E4%BD%8D%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">5.1.3.</span> <span class="toc-text">算数移位和逻辑移位的区别</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-2-%E5%8A%A0%E6%B3%95%E4%B8%8E%E5%87%8F%E6%B3%95%E8%BF%90%E7%AE%97"><span class="toc-number">5.2.</span> <span class="toc-text">5.5.2 加法与减法运算</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E5%8A%A0%E6%B3%95%E8%BF%90%E7%AE%97%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%85%AC%E5%BC%8F"><span class="toc-number">5.2.1.</span> <span class="toc-text">补码加法运算的基本公式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E5%87%8F%E6%B3%95%E8%BF%90%E7%AE%97%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%85%AC%E5%BC%8F"><span class="toc-number">5.2.2.</span> <span class="toc-text">补码减法运算的基本公式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%BA%A2%E5%87%BA%E5%88%A4%E6%96%AD"><span class="toc-number">5.2.3.</span> <span class="toc-text">溢出判断</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%94%A8%E4%B8%80%E4%BD%8D%E7%AC%A6%E5%8F%B7%E4%BD%8D%E5%88%A4%E6%96%AD%E6%BA%A2%E5%87%BA"><span class="toc-number">5.2.3.1.</span> <span class="toc-text">用一位符号位判断溢出</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%94%A8%E4%B8%A4%E4%BD%8D%E7%AC%A6%E5%8F%B7%E4%BD%8D%E5%88%A4%E6%96%AD%E6%BA%A2%E5%87%BA"><span class="toc-number">5.2.3.2.</span> <span class="toc-text">用两位符号位判断溢出</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E5%8A%A0%E5%87%8F%E8%BF%90%E7%AE%97%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B"><span class="toc-number">5.2.4.</span> <span class="toc-text">补码加减运算控制流程</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-3-%E4%B9%98%E6%B3%95%E8%BF%90%E7%AE%97"><span class="toc-number">5.3.</span> <span class="toc-text">5.5.3 乘法运算</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%94%E7%AE%97%E4%B9%98%E6%B3%95%E7%9A%84%E6%94%B9%E8%BF%9B"><span class="toc-number">5.3.1.</span> <span class="toc-text">笔算乘法的改进</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8E%9F%E7%A0%81%E4%B9%98%E6%B3%95"><span class="toc-number">5.3.2.</span> <span class="toc-text">原码乘法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8E%9F%E7%A0%81%E4%B8%80%E4%BD%8D%E4%B9%98%E8%BF%90%E7%AE%97%E5%8E%9F%E5%88%99"><span class="toc-number">5.3.2.1.</span> <span class="toc-text">原码一位乘运算原则</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BE%8B%EF%BC%9A%E5%B7%B2%E7%9F%A5x-0-1110%EF%BC%8Cy-0-1101%EF%BC%8C%E6%B1%82-x%E2%8B%85y-%E5%8E%9F%E3%80%82"><span class="toc-number">5.3.2.2.</span> <span class="toc-text">例：已知x&#x3D;-0.1110，y&#x3D;-0.1101，求[x⋅y]原。</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E4%B9%98%E6%B3%95"><span class="toc-number">5.3.3.</span> <span class="toc-text">补码乘法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BE%8B%EF%BC%9A%E5%B7%B2%E7%9F%A5-x-%E8%A1%A5-1-0101%EF%BC%8C-y-%E8%A1%A5-0-1101%EF%BC%8C%E6%B1%82-x%E2%8B%85y-%E8%A1%A5%E3%80%82"><span class="toc-number">5.3.3.1.</span> <span class="toc-text">例：已知[x]补&#x3D;1.0101，[y]补&#x3D;0.1101，求[x⋅y]补。</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Booth%E7%AE%97%E6%B3%95"><span class="toc-number">5.3.4.</span> <span class="toc-text">Booth算法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BE%8B%EF%BC%9A%E5%B7%B2%E7%9F%A5-x-%E8%A1%A5-0-1101%EF%BC%8C-y-%E8%A1%A5-0-1011%EF%BC%8C%E6%B1%82-x%E2%8B%85y-%E8%A1%A5%E3%80%82"><span class="toc-number">5.3.4.1.</span> <span class="toc-text">例：已知[x]补&#x3D;0.1101，[y]补&#x3D;0.1011，求[x⋅y]补。</span></a></li></ol></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-5-3-%E9%99%A4%E6%B3%95%E8%BF%90%E7%AE%97"><span class="toc-number">5.4.</span> <span class="toc-text">5.5.3 除法运算</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%88%86%E6%9E%90%E7%AC%94%E7%AE%97%E9%99%A4%E6%B3%95"><span class="toc-number">5.4.1.</span> <span class="toc-text">分析笔算除法</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8E%9F%E7%A0%81%E9%99%A4%E6%B3%95"><span class="toc-number">5.4.2.</span> <span class="toc-text">原码除法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%81%A2%E5%A4%8D%E4%BD%99%E6%95%B0%E6%B3%95"><span class="toc-number">5.4.2.1.</span> <span class="toc-text">恢复余数法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%8A%A0%E5%87%8F%E4%BA%A4%E6%9B%BF%E6%B3%95"><span class="toc-number">5.4.2.2.</span> <span class="toc-text">加减交替法</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E9%99%A4%E6%B3%95"><span class="toc-number">5.4.3.</span> <span class="toc-text">补码除法</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%A1%A5%E7%A0%81%E5%8A%A0%E5%87%8F%E4%BA%A4%E6%9B%BF%E6%B3%95%E8%BF%90%E7%AE%97%E8%A7%84%E5%88%99"><span class="toc-number">5.4.3.1.</span> <span class="toc-text">补码加减交替法运算规则</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-6-%E6%B5%AE%E7%82%B9%E5%9B%9B%E5%88%99%E8%BF%90%E7%AE%97"><span class="toc-number">6.</span> <span class="toc-text">5.6 浮点四则运算</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-1-%E6%B5%AE%E7%82%B9%E5%8A%A0%E5%87%8F%E8%BF%90%E7%AE%97"><span class="toc-number">6.1.</span> <span class="toc-text">5.6.1 浮点加减运算</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-2-%E6%B5%AE%E7%82%B9%E4%B9%98%E9%99%A4%E6%B3%95%E8%BF%90%E7%AE%97"><span class="toc-number">6.2.</span> <span class="toc-text">5.6.2 浮点乘除法运算</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%98%B6%E7%A0%81%E8%BF%90%E7%AE%97"><span class="toc-number">6.2.1.</span> <span class="toc-text">阶码运算</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%B0%BE%E6%95%B0%E8%BF%90%E7%AE%97"><span class="toc-number">6.2.2.</span> <span class="toc-text">尾数运算</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E4%BE%8B%E9%A2%98"><span class="toc-number">7.</span> <span class="toc-text">5.例题</span></a></li></ol>
       </div>
     
-  </span>
+  </div>
 </div>
 
     
@@ -692,21 +711,18 @@
   <div id="footer-post">
 
     <div id="nav-footer" style="display: none">
-      <ul>
-        
-          <li><a href="/">Home</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li>
-        
-          <li><a href="/archives/">Writing</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li>
-        
-          <li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li>
-        
-          <li><a href="/search/">Search</a></li>
-        
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+</ul>
     </div>
 
     
@@ -734,7 +750,14 @@
     </div>
 
     <div id="actions-footer">
-        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+
+        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
         
           <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
         
@@ -758,21 +781,24 @@
   </div>
   <div class="footer-right">
     <nav>
-      <ul>
-        <!--
-      --><li><a href="/">Home</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://jujimeizuo.cn/">About</a></li><!--
-    --><!--
-      --><li><a href="/archives/">Writing</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://github.com/jujimeizuo/">Projects</a></li><!--
-    --><!--
-      --><li><a target="_blank" rel="noopener" href="https://note.jujimeizuo.cn/">Note</a></li><!--
-    --><!--
-      --><li><a href="/search/">Search</a></li><!--
-    -->
-      </ul>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
       <ul>
         
           <!-- 不蒜子统计 -->
@@ -806,7 +832,10 @@
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
 
 
-    <!-- jquery -->
+    
+<script src="/js/navigation.js"></script>
+
+<!-- jquery -->
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
 
