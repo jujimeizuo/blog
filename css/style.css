@@ -1791,7 +1791,8 @@ article .content .hexo-callout[data-callout="quote"] {
 #footer .site-stats > span {
   white-space: nowrap;
 }
-#footer .site-stats [id^="busuanzi_value_"] {
+#footer .site-stats #site-pv,
+#footer .site-stats #site-uv {
   display: inline-block;
   min-width: 5ch;
   font-variant-numeric: tabular-nums;
