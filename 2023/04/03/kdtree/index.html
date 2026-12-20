@@ -263,7 +263,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -279,12 +279,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#libnabo"><span class="toc-number">1.</span> <span class="toc-text">libnabo</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B"><span class="toc-number">1.1.</span> <span class="toc-text">简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#installion"><span class="toc-number">1.2.</span> <span class="toc-text">installion</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#download"><span class="toc-number">1.2.1.</span> <span class="toc-text">download</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#prerequisites"><span class="toc-number">1.2.2.</span> <span class="toc-text">prerequisites</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#install"><span class="toc-number">1.2.3.</span> <span class="toc-text">install</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#CmakeLists-txt"><span class="toc-number">1.2.4.</span> <span class="toc-text">CmakeLists.txt</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#flann"><span class="toc-number">2.</span> <span class="toc-text">flann</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%80%E4%BB%8B-1"><span class="toc-number">2.1.</span> <span class="toc-text">简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Installion"><span class="toc-number">2.2.</span> <span class="toc-text">Installion</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#download-1"><span class="toc-number">2.2.1.</span> <span class="toc-text">download</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#install-1"><span class="toc-number">2.2.2.</span> <span class="toc-text">install</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#CMakeLists-txt"><span class="toc-number">2.2.3.</span> <span class="toc-text">CMakeLists.txt</span></a></li></ol></li></ol></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2023/04/03/kdtree/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2023/04/03/kdtree/&text=基础算法算子库 - KD-Tree"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -309,11 +309,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -369,15 +369,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -385,7 +393,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -408,7 +418,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -446,6 +458,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

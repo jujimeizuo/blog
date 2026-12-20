@@ -252,7 +252,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -268,12 +268,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#T1-%E9%87%91%E5%AD%97%E5%A1%94"><span class="toc-number">1.</span> <span class="toc-text">T1 金字塔</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A8%A1%E6%8B%9F-O-mlogm"><span class="toc-number">1.1.</span> <span class="toc-text">模拟 O(mlogm)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#T2-%E6%9C%80%E9%95%BF01%E5%BA%8F%E5%88%97"><span class="toc-number">2.</span> <span class="toc-text">T2 最长01序列</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%BA%E5%8F%96-O-n"><span class="toc-number">2.1.</span> <span class="toc-text">尺取 O(n)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#T3-%E4%BF%AE%E6%94%B9%E6%9C%80%E7%9F%AD%E5%AD%90%E4%B8%B2%E4%BD%BF%E5%BE%97%E6%95%B4%E4%B8%B2%E8%AF%8D%E9%A2%91%E7%9B%B8%E5%90%8C"><span class="toc-number">3.</span> <span class="toc-text">T3 修改最短子串使得整串词频相同</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%89%8D%E7%BC%80%E5%92%8C-%E4%BA%8C%E5%88%86-O-nlogn"><span class="toc-number">3.1.</span> <span class="toc-text">前缀和 + 二分 O(nlogn)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#T4-%E6%9C%80%E9%95%BF%E5%8C%BA%E9%97%B4%E7%9A%84%E6%9C%80%E5%A4%A7%E5%80%BC%E5%92%8C%E6%9C%80%E5%B0%8F%E5%80%BC%E7%9A%84%E7%BB%9D%E5%AF%B9%E5%80%BC%E5%B7%AE%E5%B0%8F%E4%BA%8E%E7%AD%89%E4%BA%8Ek%EF%BC%8C%E5%B9%B6%E6%B1%82%E5%8C%BA%E9%97%B4%E4%B8%AA%E6%95%B0%E5%92%8C%E8%B5%B7%E7%82%B9%E5%92%8C%E7%BB%88%E7%82%B9"><span class="toc-number">4.</span> <span class="toc-text">T4 最长区间的最大值和最小值的绝对值差小于等于k，并求区间个数和起点和终点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#ST%E8%A1%A8%E7%BB%B4%E6%8A%A4%E5%8C%BA%E9%97%B4%E6%9C%80%E5%80%BC%EF%BC%8C%E6%8A%8Ai%E8%AE%BE%E4%B8%BA%E8%B5%B7%E5%A7%8B%E7%82%B9%E5%B9%B6%E4%BA%8C%E5%88%86%E6%B1%82%E5%87%BA%E7%BB%88%E7%82%B9-O-nlognlogn"><span class="toc-number">4.1.</span> <span class="toc-text">ST表维护区间最值，把i设为起始点并二分求出终点 O(nlognlogn)</span></a></li></ol></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2022/09/18/bytedance2023fourwrittenexan/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2022/09/18/bytedance2023fourwrittenexan/&text=字节跳动2023秋招研发第四场笔试【后端方向】"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -298,11 +298,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -358,15 +358,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -374,7 +382,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -397,7 +407,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -435,6 +447,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

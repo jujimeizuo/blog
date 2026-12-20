@@ -18,7 +18,7 @@
 <meta property="article:published_time" content="2021-02-15T10:04:14.000Z">
 <meta property="article:modified_time" content="2026-12-19T07:08:16.159Z">
 <meta property="article:author" content="jujimeizuo">
-<meta property="article:tag" content="deep-learning">
+<meta property="article:tag" content="Deep Learning">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://blog.jujimeizuo.cn/images/2021/02/20210215172244122.png">
     
@@ -185,7 +185,7 @@
       
     <div class="article-tag">
         <i class="fa-solid fa-tag"></i>
-        <a class="p-category" href="/tags/deep-learning-tag/" rel="tag">deep-learning</a>
+        <a class="p-category" href="/tags/Deep-Learning/" rel="tag">Deep Learning</a>
     </div>
 
 
@@ -314,7 +314,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -330,12 +330,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%81%9A%E7%B1%BB"><span class="toc-number">1.</span> <span class="toc-text">聚类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#K-means%E7%AE%97%E6%B3%95%E6%A6%82%E8%BF%B0"><span class="toc-number">2.</span> <span class="toc-text">K-means算法概述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#K-means%E8%AF%84%E4%BB%B7%E6%A0%87%E5%87%86"><span class="toc-number">3.</span> <span class="toc-text">K-means评价标准</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%97%E6%B3%95%E5%9F%BA%E6%9C%AC%E6%B5%81%E7%A8%8B"><span class="toc-number">4.</span> <span class="toc-text">算法基本流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#K-means%E7%AE%97%E6%B3%95%E4%B8%BB%E8%A6%81%E5%9B%A0%E7%B4%A0"><span class="toc-number">5.</span> <span class="toc-text">K-means算法主要因素</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#K-means%E4%BC%98%E7%BC%BA%E7%82%B9"><span class="toc-number">6.</span> <span class="toc-text">K-means优缺点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#python%E5%AE%9E%E7%8E%B0%E4%BA%8C%E7%BB%B4K-means%E7%AE%97%E6%B3%95%E5%B9%B6%E7%94%A8matplotlib%E5%AE%9E%E7%8E%B0%E7%94%BB%E5%9B%BE"><span class="toc-number">7.</span> <span class="toc-text">python实现二维K-means算法并用matplotlib实现画图</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2021/02/15/k-means/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2021/02/15/k-means/&text=机器学习 K-means算法（二维）"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -360,11 +360,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -420,15 +420,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -436,7 +444,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -459,7 +469,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -497,6 +509,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

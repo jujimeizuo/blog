@@ -19,7 +19,7 @@
 <meta property="article:published_time" content="2025-01-06T00:42:35.000Z">
 <meta property="article:modified_time" content="2026-09-27T06:44:10.091Z">
 <meta property="article:author" content="jujimeizuo">
-<meta property="article:tag" content="linux">
+<meta property="article:tag" content="Linux">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://blog.jujimeizuo.cn/images/2025/01/OpenNI2Viewer.jpeg">
     
@@ -186,7 +186,7 @@
       
     <div class="article-tag">
         <i class="fa-solid fa-tag"></i>
-        <a class="p-category" href="/tags/linux/" rel="tag">linux</a>
+        <a class="p-category" href="/tags/linux/" rel="tag">Linux</a>
     </div>
 
 
@@ -304,7 +304,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -320,12 +320,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Install-SDK"><span class="toc-number">1.</span> <span class="toc-text">Install SDK</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E9%93%BE%E6%8E%A5"><span class="toc-number">1.1.</span> <span class="toc-text">下载链接</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="toc-number">1.2.</span> <span class="toc-text">注意事项</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Save-RGB-D"><span class="toc-number">2.</span> <span class="toc-text">Save RGB-D</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Raw2Png"><span class="toc-number">2.1.</span> <span class="toc-text">Raw2Png</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Reference"><span class="toc-number">3.</span> <span class="toc-text">Reference</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2025/01/06/RGBD-Camera-on-Astra-S/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2025/01/06/RGBD-Camera-on-Astra-S/&text=RGBD Camera on Astra-S"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -350,11 +350,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -410,46 +410,33 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
 
 <!-- clipboard -->
 
-  
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
-  
-  <script type="text/javascript">
-  $(function() {
-    // copy-btn HTML
-    var btn = "<button type=\"button\" class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"Copy to clipboard!\">";
-    btn += '<i class="fa-regular fa-clone"></i>';
-    btn += '</button>';
-    // mount it!
-    $(".highlight table").before(btn);
-    var clip = new ClipboardJS('.btn-copy', {
-      text: function(trigger) {
-        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
-      }
-    });
-    clip.on('success', function(e) {
-      e.trigger.setAttribute('aria-label', "Copied!");
-      e.clearSelection();
-    })
-  })
-  </script>
 
-
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -487,6 +474,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

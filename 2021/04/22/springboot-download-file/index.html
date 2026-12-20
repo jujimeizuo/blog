@@ -248,7 +248,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -264,12 +264,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E6%96%87%E4%BB%B6%EF%BC%8C%E5%AE%9E%E7%8E%B0%E5%9C%A8%E7%BA%BF%E5%92%8C%E4%B8%8B%E8%BD%BD%E5%88%B0%E6%9C%AC%E5%9C%B0"><span class="toc-number">1.</span> <span class="toc-text">下载文件，实现在线和下载到本地</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6"><span class="toc-number">2.</span> <span class="toc-text">下载二进制文件</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2021/04/22/springboot-download-file/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2021/04/22/springboot-download-file/&text=Springboot下载文件"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -294,11 +294,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -354,15 +354,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -370,7 +378,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -393,7 +403,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -431,6 +443,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

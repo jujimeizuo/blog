@@ -52,7 +52,7 @@ $(document).ready(function() {
     }
     $(window).on("scroll", syncShortcuts);
 
-    function setupToc(toc) {
+    function setupToc(toc, mobile) {
       var entries = [];
       toc.querySelectorAll('.toc-link[href^="#"]').forEach(function(link) {
         var heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
@@ -96,7 +96,7 @@ $(document).ready(function() {
       }
 
       function update(force) {
-        if (!menu.hasClass("is-open")) return;
+        if (mobile ? toc.hidden : !menu.hasClass("is-open")) return;
         // Find the last heading past the article's anchor offset, even after a jump.
         var low = 0;
         var high = entries.length;
@@ -115,13 +115,17 @@ $(document).ready(function() {
         expand(current.chapter, true);
 
         // Scroll only the outline, never the page or the reader's focus.
-        var panel = wide.matches ? toc : menu[0];
+        var panel = mobile || wide.matches ? toc : menu[0];
         var bounds = panel.getBoundingClientRect();
         var row = current.link.getBoundingClientRect();
         if (row.top < bounds.top || row.bottom > bounds.bottom) {
           panel.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
         }
       }
+
+      // The phone outline is synchronized on open. Its own scrolling must
+      // never trigger an automatic jump back to the current heading.
+      if (mobile) return function() { update(true); };
 
       var pending = false;
       function schedule() {
@@ -139,37 +143,63 @@ $(document).ready(function() {
       return function() { update(true); };
     }
 
-    /**
-     * Show mobile navigation menu after scrolling upwards,
-     * hide it again after scrolling downwards.
-     */
-    if ($( "#footer-post").length) {
-      var lastScrollTop = 0;
-      $(window).on("scroll", function() {
-        var topDistance = $(window).scrollTop();
+    var footer = document.getElementById("footer-post");
+    if (!footer) return;
+    var phone = window.matchMedia("(max-width: 499px)");
+    var lastScrollTop = window.scrollY;
+    var activeButton;
+    var syncMobileToc;
 
-        if (topDistance > lastScrollTop){
-          // downscroll -> show menu
-          $("#footer-post").hide();
-        } else {
-          // upscroll -> hide menu
-          $("#footer-post").show();
-        }
-        lastScrollTop = topDistance;
+    function closePanel() {
+      if (!activeButton) return;
+      document.getElementById(activeButton.getAttribute("aria-controls")).hidden = true;
+      activeButton.setAttribute("aria-expanded", "false");
+      activeButton = null;
+    }
 
-        // close all submenu"s on scroll
-        $("#nav-footer").hide();
-        $("#toc-footer").hide();
-        $("#share-footer").hide();
-
-        // show a "navigation" icon when close to the top of the page, 
-        // otherwise show a "scroll to the top" icon
-        if (topDistance < 50) {
-          $("#actions-footer > #top").hide();
-        } else if (topDistance > 100) {
-          $("#actions-footer > #top").show();
+    footer.querySelectorAll("#actions-footer button[aria-controls]").forEach(function(button) {
+      var panel = document.getElementById(button.getAttribute("aria-controls"));
+      button.addEventListener("click", function() {
+        var opening = panel.hidden;
+        closePanel();
+        if (!opening) return;
+        activeButton = button;
+        panel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        if (panel.id === "toc-footer") {
+          if (!syncMobileToc) syncMobileToc = setupToc(panel, true);
+          if (syncMobileToc) syncMobileToc();
         }
       });
+    });
+
+    document.addEventListener("click", function(event) {
+      if (!activeButton) return;
+      if (!footer.contains(event.target) || event.target.closest("a")) closePanel();
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape" && activeButton) {
+        activeButton.focus();
+        closePanel();
+      }
+    });
+
+    function resetFooter() {
+      closePanel();
+      lastScrollTop = window.scrollY;
+      footer.hidden = false;
+      $("#actions-footer > #top").toggle(lastScrollTop > 100);
     }
+    resetFooter();
+    phone.addEventListener("change", resetFooter);
+    window.addEventListener("scroll", function() {
+      if (!phone.matches) return;
+      var top = Math.max(0, window.scrollY);
+      if (top === lastScrollTop) return;
+      closePanel();
+      footer.hidden = top > lastScrollTop;
+      lastScrollTop = top;
+      $("#actions-footer > #top").toggle(top > 100);
+    }, { passive: true });
   }
 });

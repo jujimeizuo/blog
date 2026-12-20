@@ -266,7 +266,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -282,12 +282,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#maven-%E4%B8%8B%E8%BD%BD%E5%8C%85%E5%92%8C%E4%BE%9D%E8%B5%96%E7%9A%84%E7%BD%91%E7%AB%99%EF%BC%9Ahttps-mvnrepository-com-%E6%B5%8B%E8%AF%95%EF%BC%9A"><span class="toc-number">1.</span> <span class="toc-text">maven 下载包和依赖的网站：https:&#x2F;&#x2F;mvnrepository.com&#x2F;测试：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%EF%BC%9A"><span class="toc-number">2.</span> <span class="toc-text">日志：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9B%B8%E5%85%B3%EF%BC%9A"><span class="toc-number">3.</span> <span class="toc-text">数据库相关：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dao%E6%A1%86%E6%9E%B6%E4%BE%9D%E8%B5%96%EF%BC%8Cmybatis%E4%BE%9D%E8%B5%96-%EF%BC%9A"><span class="toc-number">4.</span> <span class="toc-text">dao框架依赖，mybatis依赖 ：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#mybatis%E4%B8%8Espring%E6%95%B4%E5%90%88%EF%BC%9A"><span class="toc-number">5.</span> <span class="toc-text">mybatis与spring整合：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%87%E7%AD%BE%E5%BA%93%E4%BE%9D%E8%B5%96%EF%BC%9A"><span class="toc-number">6.</span> <span class="toc-text">标签库依赖：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#spring%E7%9B%B8%E5%85%B3%E4%BE%9D%E8%B5%96%EF%BC%9A"><span class="toc-number">7.</span> <span class="toc-text">spring相关依赖：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Spring-test%E4%BE%9D%E8%B5%96"><span class="toc-number">8.</span> <span class="toc-text">Spring test依赖</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#maven-%E6%89%93jar%E5%8C%85%E6%8F%92%E4%BB%B6%EF%BC%9A"><span class="toc-number">9.</span> <span class="toc-text">maven 打jar包插件：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#springboot%E4%BE%9D%E8%B5%96%EF%BC%9A"><span class="toc-number">10.</span> <span class="toc-text">springboot依赖：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%83%AD%E9%83%A8%E7%BD%B2%EF%BC%9A"><span class="toc-number">11.</span> <span class="toc-text">热部署：</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2021/09/13/maven/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2021/09/13/maven/&text=maven常用依赖"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -312,11 +312,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -372,15 +372,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -388,7 +396,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -411,7 +421,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -449,6 +461,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

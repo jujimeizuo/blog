@@ -467,7 +467,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -483,12 +483,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E5%B1%82%E6%95%B0%E6%8D%AE%E5%85%88%E8%BD%AC%E6%8D%A2%E6%88%90-RADOS-%E5%AF%B9%E8%B1%A1"><span class="toc-number">1.</span> <span class="toc-text">上层数据先转换成 RADOS 对象</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%85%88%E8%81%94%E7%B3%BB-MON"><span class="toc-number">2.</span> <span class="toc-text">客户端先联系 MON</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Object-%E6%98%A0%E5%B0%84%E5%88%B0-PG"><span class="toc-number">3.</span> <span class="toc-text">Object 映射到 PG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PG-%E9%80%9A%E8%BF%87-CRUSH-%E6%98%A0%E5%B0%84%E5%88%B0-OSD"><span class="toc-number">4.</span> <span class="toc-text">PG 通过 CRUSH 映射到 OSD</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Up-Set-%E4%B8%8E-Acting-Set"><span class="toc-number">5.</span> <span class="toc-text">Up Set 与 Acting Set</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%81%94%E7%B3%BB-Primary-OSD"><span class="toc-number">6.</span> <span class="toc-text">客户端联系 Primary OSD</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Primary-%E5%B0%86%E6%95%B0%E6%8D%AE%E5%A4%8D%E5%88%B6%E7%BB%99%E5%85%B6%E4%BB%96-OSD"><span class="toc-number">7.</span> <span class="toc-text">Primary 将数据复制给其他 OSD</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OSD-%E9%80%9A%E8%BF%87-BlueStore-%E5%86%99%E5%85%A5%E7%A3%81%E7%9B%98"><span class="toc-number">8.</span> <span class="toc-text">OSD 通过 BlueStore 写入磁盘</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%BB%E5%8F%96%E8%BF%87%E7%A8%8B"><span class="toc-number">9.</span> <span class="toc-text">读取过程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OSD-%E6%95%85%E9%9A%9C%E5%90%8E%E7%9A%84%E6%81%A2%E5%A4%8D"><span class="toc-number">10.</span> <span class="toc-text">OSD 故障后的恢复</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E4%BB%B6%E5%9C%A8%E6%95%B0%E6%8D%AE%E8%B7%AF%E5%BE%84%E4%B8%AD%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">11.</span> <span class="toc-text">组件在数据路径中的位置</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2026/08/06/ceph-in-a-word/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2026/08/06/ceph-in-a-word/&text=Ceph in a Word"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -513,11 +513,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -573,15 +573,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
@@ -589,7 +597,9 @@
 <!-- clipboard -->
 
   
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+    
+<script src="/lib/clipboard/clipboard.min.js"></script>
+
   
   <script type="text/javascript">
   $(function() {
@@ -612,7 +622,9 @@
   </script>
 
 
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -650,6 +662,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

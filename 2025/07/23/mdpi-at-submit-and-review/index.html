@@ -311,7 +311,7 @@
           <div id="footer-post-container">
   <div id="footer-post">
 
-    <div id="nav-footer" style="display: none">
+    <div id="nav-footer" hidden>
       <ul class="nav-links">
   <li><a class="nav-link" href="/">Home</a></li>
 
@@ -327,12 +327,12 @@
     </div>
 
     
-      <div id="toc-footer" style="display: none">
+      <nav id="toc-footer" aria-label="TOC" hidden>
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Submit"><span class="toc-number">1.</span> <span class="toc-text">Submit</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Submitted-Pending-Review"><span class="toc-number">1.1.</span> <span class="toc-text">Submitted &amp; Pending Review</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Under-Review"><span class="toc-number">1.2.</span> <span class="toc-text">Under Review</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pending-Major-Revision"><span class="toc-number">1.3.</span> <span class="toc-text">Pending Major Revision</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Resubmitted-Revised-Version-Review"><span class="toc-number">1.4.</span> <span class="toc-text">Resubmitted &amp; Revised Version Review</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pending-Editor-Decision"><span class="toc-number">1.5.</span> <span class="toc-text">Pending Editor Decision</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Paper-Accepted-APC-Confirm"><span class="toc-number">1.6.</span> <span class="toc-text">Paper Accepted &amp; APC Confirm</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Pending-English"><span class="toc-number">1.7.</span> <span class="toc-text">Pending English</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#English-Correction-Done"><span class="toc-number">1.8.</span> <span class="toc-text">English Correction Done</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Author-Profreading"><span class="toc-number">1.9.</span> <span class="toc-text">Author Profreading</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Author-Profreading-Resubmitted"><span class="toc-number">1.10.</span> <span class="toc-text">Author Profreading Resubmitted</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#xml2pdf-Done"><span class="toc-number">1.11.</span> <span class="toc-text">xml2pdf Done</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Web-Online"><span class="toc-number">1.12.</span> <span class="toc-text">Web Online</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Review"><span class="toc-number">2.</span> <span class="toc-text">Review</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Review-Reports"><span class="toc-number">2.1.</span> <span class="toc-text">Review Reports</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Rating-the-Manuscript"><span class="toc-number">2.2.</span> <span class="toc-text">Rating the Manuscript</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Overall-Recommendation"><span class="toc-number">2.3.</span> <span class="toc-text">Overall Recommendation</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Reference"><span class="toc-number">3.</span> <span class="toc-text">Reference</span></a></li></ol>
-      </div>
+      </nav>
     
 
-    <div id="share-footer" style="display: none">
+    <div id="share-footer" hidden>
       <ul>
   <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.jujimeizuo.cn/2025/07/23/mdpi-at-submit-and-review/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
   <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.jujimeizuo.cn/2025/07/23/mdpi-at-submit-and-review/&text=MDPI @ Submit and Review"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
@@ -357,11 +357,11 @@
 
 </a>
 
-        <a id="mobile-menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</a>
+        <button type="button" id="mobile-menu" aria-controls="nav-footer" aria-expanded="false"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> Menu</button>
         
-          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</a>
+          <button type="button" id="mobile-toc" aria-controls="toc-footer" aria-expanded="false"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> TOC</button>
         
-        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</a>
+        <button type="button" id="mobile-share" aria-controls="share-footer" aria-expanded="false"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> Share</button>
         <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> Top</a>
     </div>
 
@@ -417,46 +417,33 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+  
+    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
+      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
+  
 
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
 
 <!-- clipboard -->
 
-  
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
-  
-  <script type="text/javascript">
-  $(function() {
-    // copy-btn HTML
-    var btn = "<button type=\"button\" class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"Copy to clipboard!\">";
-    btn += '<i class="fa-regular fa-clone"></i>';
-    btn += '</button>';
-    // mount it!
-    $(".highlight table").before(btn);
-    var clip = new ClipboardJS('.btn-copy', {
-      text: function(trigger) {
-        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
-      }
-    });
-    clip.on('success', function(e) {
-      e.trigger.setAttribute('aria-label', "Copied!");
-      e.clearSelection();
-    })
-  })
-  </script>
 
-
+  
 <script src="/js/main.js"></script>
+
 
 <!-- search -->
 
@@ -494,6 +481,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>

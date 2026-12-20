@@ -84,11 +84,16 @@ var searchFunc = function(path, searchId, contentId) {
       });
       if (hits) matches.push({ post: post, titleHits: titleHits, hits: hits, first: first });
     });
-    matches.sort(function(a, b) {
-      return b.titleHits - a.titleHits || b.hits - a.hits;
-    });
     if (!matches.length) { setStatus('empty'); return; }
-    setStatus(matches.length === 1 ? 'single' : 'multiple', matches.length);
+    // Require all terms across title and body when possible. Only broaden an
+    // empty search, and label those results separately.
+    var complete = matches.filter(function(match) { return match.hits === keywords.length; });
+    if (complete.length) matches = complete;
+    matches.sort(function(a, b) {
+      return b.hits - a.hits || b.titleHits - a.titleHits;
+    });
+    var state = matches.length === 1 ? 'single' : 'multiple';
+    setStatus(complete.length ? state : 'partial', matches.length);
     var list = document.createElement('ul');
     list.className = 'search-result-list';
     matches.forEach(function(match) {

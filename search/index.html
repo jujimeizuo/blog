@@ -154,7 +154,7 @@
   <p id="search-status" role="status" aria-live="polite" aria-atomic="true"
     data-loading="Loading search index…" data-error="Could not load search. Please retry."
     data-empty="No results found." data-single="1 result"
-    data-multiple="{count} results"></p>
+    data-multiple="{count} results" data-partial="Partial matches: {count}"></p>
   <button id="search-retry" type="button" hidden>Retry</button>
   <div id="search-result"></div>
 </section>
@@ -212,23 +212,23 @@
 
 
 
-  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
-
 
     
 <script src="/js/navigation.js"></script>
 
-<!-- jquery -->
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+  
+    
+<script src="/lib/jquery/jquery.min.js"></script>
+
+  
 
 
 
 
 <!-- clipboard -->
 
-
-<script src="/js/main.js"></script>
 
 <!-- search -->
 
@@ -278,6 +278,7 @@
 <!-- Disqus Comments -->
 
 <!-- utterances Comments -->
+
 
 </body>
 </html>
