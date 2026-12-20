@@ -130,24 +130,23 @@
     
 <link rel="stylesheet" href="/css/style.css">
 
+    
+      <link rel="stylesheet" href="/fonts/icons-f97428fd07743510.css">
+    
     <!-- persian styles -->
     
     <!-- rss -->
     
     
-	<!-- mathjax -->
-	
-		<script type="text/x-mathjax-config">
-		  MathJax.Hub.Config({
-			tex2jax: {
-			  skipTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-			  inlineMath: [['$','$'], ['\\(','\\)']],
-              processEscapes: true
-			}
-		  });
-		</script>
-		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML' async></script>
-	
+    
+      <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true },
+          startup: { elements: ['[itemprop="articleBody"]'] }
+        };
+      </script>
+      <script defer src="/lib/mathjax-3.2.2/tex-chtml.js"></script>
+    
 <meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="jujimeizuo · Blog" type="application/atom+xml">
 </head>
 
@@ -828,14 +827,6 @@
 
     </div>
     <!-- styles -->
-
-
-
-  
-    <link rel="preload" href="/lib/font-awesome/css/all.min.css"
-      as="style" onload="this.onload=null;this.rel='stylesheet'"/>
-    <noscript><link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"/></noscript>
-  
 
 
     

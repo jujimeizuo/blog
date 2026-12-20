@@ -1,0 +1,36 @@
+/*!
+ * Font Awesome Free 6.4.0 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2023 Fonticons, Inc.
+ */
+.fa-solid,.fa-regular,.fa-brands,.fab{display:inline-block;font-style:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.fa-lg{font-size:1.25em;line-height:.05em;vertical-align:-.075em}
+@font-face{font-family:Blog-solid;src:url(./icons-solid-92f6ec66bcd55cdc.woff2) format("woff2");font-weight:900;font-display:block}
+.fa-solid{font-family:Blog-solid;font-weight:900}
+.fa-archive:before{content:"\f187"}
+.fa-bars:before{content:"\f0c9"}
+.fa-chevron-left:before{content:"\f053"}
+.fa-chevron-right:before{content:"\f054"}
+.fa-chevron-up:before{content:"\f077"}
+.fa-envelope:before{content:"\f0e0"}
+.fa-list:before{content:"\f03a"}
+.fa-share-alt:before{content:"\f1e0"}
+.fa-tag:before{content:"\f02b"}
+@font-face{font-family:Blog-regular;src:url(./icons-regular-99ed1ba4f273f0d3.woff2) format("woff2");font-weight:400;font-display:block}
+.fa-regular{font-family:Blog-regular;font-weight:400}
+.fa-clone:before{content:"\f24d"}
+@font-face{font-family:Blog-brands;src:url(./icons-brands-61a54abe9bf56618.woff2) format("woff2");font-weight:400;font-display:block}
+.fa-brands,.fab{font-family:Blog-brands;font-weight:400}
+.fa-creative-commons:before{content:"\f25e"}
+.fa-creative-commons-by:before{content:"\f4e7"}
+.fa-creative-commons-sa:before{content:"\f4ef"}
+.fa-digg:before{content:"\f1a6"}
+.fa-facebook:before{content:"\f09a"}
+.fa-get-pocket:before{content:"\f265"}
+.fa-hacker-news:before{content:"\f1d4"}
+.fa-linkedin:before{content:"\f08c"}
+.fa-pinterest:before{content:"\f0d2"}
+.fa-reddit:before{content:"\f1a1"}
+.fa-stumbleupon:before{content:"\f1a4"}
+.fa-tumblr:before{content:"\f173"}
+.fa-twitter:before{content:"\f099"}

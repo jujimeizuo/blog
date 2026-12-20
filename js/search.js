@@ -22,7 +22,7 @@
 // Pieter Robberechts <http://github.com/probberechts>
 
 /*exported searchFunc*/
-var searchFunc = function(path, searchId, contentId) {
+var searchFunc = function(path, searchId, contentId, aliases) {
   var input = document.getElementById(searchId);
   var results = document.getElementById(contentId);
   if (!input || !results || input.dataset.searchInitialized) return;
@@ -59,38 +59,74 @@ var searchFunc = function(path, searchId, contentId) {
     node.appendChild(document.createTextNode(text.slice(offset)));
   }
 
+  // Match the longest known phrase before treating spaces as AND.
+  var phrases = new Map();
+  var maxWords = 1;
+  Object.keys(aliases || {}).forEach(function(name) {
+    var group = [name].concat(aliases[name]).map(function(word) { return word.toLowerCase(); });
+    group.forEach(function(word) {
+      phrases.set(word, group);
+      maxWords = Math.max(maxWords, word.split(' ').length);
+    });
+  });
+
+  function terms(query) {
+    var words = query.split(/\s+/);
+    var groups = new Map();
+    for (var i = 0; i < words.length;) {
+      var end = Math.min(words.length, i + maxWords);
+      while (end > i + 1 && !phrases.has(words.slice(i, end).join(' '))) end--;
+      var group = phrases.get(words.slice(i, end).join(' ')) || [words[i]];
+      groups.set(group[0], group);
+      i = end;
+    }
+    return Array.from(groups.values());
+  }
+
+  function literal(word) {
+    var escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Keep short names such as C, Go and DP out of C++, Google and UDP.
+    return /^[a-z]{1,3}$/.test(word) ? '\\b' + escaped + '\\b(?![+#])' : escaped;
+  }
+
   function search() {
     if (!data || composing) return;
     results.textContent = '';
     var query = input.value.trim().toLowerCase();
     if (!query) { setStatus(''); return; }
-    var keywords = Array.from(new Set(query.split(/\s+/)));
-    var pattern = new RegExp(keywords.slice().sort(function(a, b) {
-      return b.length - a.length;
-    }).map(function(word) {
-      return word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }).join('|'), 'gi');
+    var groups = terms(query);
+    var sources = groups.map(function(group) {
+      return group.slice().sort(function(a, b) { return b.length - a.length; }).map(literal).join('|');
+    });
+    var keywords = sources.map(function(source) { return new RegExp(source, 'i'); });
+    var pattern = new RegExp(sources.join('|'), 'gi');
     var matches = [];
     data.forEach(function(post) {
       var titleHits = 0;
       var hits = 0;
       var first = -1;
-      keywords.forEach(function(word) {
-        var inTitle = post.titleLower.indexOf(word) !== -1;
-        var inContent = post.contentLower.indexOf(word);
+      var labels = new Set();
+      keywords.forEach(function(word, i) {
+        var inTitle = word.test(post.title);
+        var inContent = post.content.search(word);
+        var label = post.labels.find(function(name) { return groups[i].includes(name.toLowerCase()); });
+        if (!label && groups[i].length === 1) {
+          label = post.labels.find(function(name) { return word.test(name); });
+        }
         if (inTitle) titleHits++;
-        if (inTitle || inContent !== -1) hits++;
+        if (label) labels.add(label);
+        if (inTitle || label || inContent !== -1) hits++;
         if (inContent !== -1 && (first === -1 || inContent < first)) first = inContent;
       });
-      if (hits) matches.push({ post: post, titleHits: titleHits, hits: hits, first: first });
+      if (hits) matches.push({ post: post, titleHits: titleHits, labels: Array.from(labels), hits: hits, first: first });
     });
     if (!matches.length) { setStatus('empty'); return; }
-    // Require all terms across title and body when possible. Only broaden an
+    // Require all terms across title, metadata and body when possible. Only broaden an
     // empty search, and label those results separately.
     var complete = matches.filter(function(match) { return match.hits === keywords.length; });
     if (complete.length) matches = complete;
     matches.sort(function(a, b) {
-      return b.hits - a.hits || b.titleHits - a.titleHits;
+      return b.hits - a.hits || b.titleHits - a.titleHits || b.labels.length - a.labels.length;
     });
     var state = matches.length === 1 ? 'single' : 'multiple';
     setStatus(complete.length ? state : 'partial', matches.length);
@@ -103,6 +139,12 @@ var searchFunc = function(path, searchId, contentId) {
       link.href = match.post.url;
       highlight(link, match.post.title, pattern);
       item.appendChild(link);
+      if (match.labels.length && match.titleHits < match.hits) {
+        var meta = document.createElement('small');
+        meta.className = 'search-result-meta';
+        meta.textContent = match.labels.join(' · ');
+        item.appendChild(meta);
+      }
       if (match.post.content) {
         var excerpt = document.createElement('p');
         excerpt.className = 'search-result';
@@ -134,8 +176,8 @@ var searchFunc = function(path, searchId, contentId) {
             var parsed = new URL(url, document.baseURI);
             if (!/^https?:$/.test(parsed.protocol)) return null;
           } catch (error) { return null; }
-          return { title: title, titleLower: title.toLowerCase(), content: content,
-            contentLower: content.toLowerCase(), url: url };
+          var labels = (post.tags || []).concat(post.category || '').filter(Boolean);
+          return { title: title, content: content, labels: labels, url: url };
         }).filter(Boolean);
         loading = false;
         setStatus('');

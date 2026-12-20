@@ -5,7 +5,7 @@ const fontRoot = new URL('fonts/', self.registration.scope).href;
 
 function fontAsset(url) {
   return typeof url === 'string' && url.startsWith(fontRoot) &&
-    /^(?:(?:regular|bold|home|lxgwwenkaiscreen-subset-\d+)-[a-f0-9]{16}\.woff2|wenkai-[a-f0-9]{16}\.css)$/.test(url.slice(fontRoot.length));
+    /^(?:(?:regular|bold|home|icons-(?:solid|regular|brands)|lxgwwenkaiscreen-subset-\d+)-[a-f0-9]{16}\.woff2|(?:wenkai|icons)-[a-f0-9]{16}\.css)$/.test(url.slice(fontRoot.length));
 }
 
 function fresh(response) {

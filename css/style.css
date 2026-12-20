@@ -1293,17 +1293,22 @@ article .content.e-content pre,
 article .content.e-content code,
 article .content.e-content kbd,
 article .content.e-content samp,
-article .content.e-content .MathJax,
-article .content.e-content .MathJax_Display {
+article .content.e-content mjx-container {
   text-autospace: no-autospace;
 }
 article .content.e-content > :first-child {
   margin-top: 0;
 }
-article .content.e-content .MathJax_Display {
+article .content.e-content mjx-container[jax="CHTML"] {
   max-width: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding: 0.25em 0;
+}
+article .content.e-content mjx-container[jax="CHTML"]:not([display]) {
+  display: inline-block;
+  margin-block: -0.25em;
+  vertical-align: middle;
 }
 article .content h1 {
   margin-top: 1rem;
@@ -2183,6 +2188,12 @@ article .content .hexo-callout[data-callout="quote"] {
   color: #4a4a4a;
   font-weight: bold;
   line-height: 1.2;
+}
+#search-result .search-result-meta {
+  display: block;
+  margin-top: 0.2rem;
+  color: #7a7a7a;
+  font-size: 0.8em;
 }
 #search-result p.search-result {
   overflow: hidden;

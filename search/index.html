@@ -75,13 +75,13 @@
     
 <link rel="stylesheet" href="/css/style.css">
 
+    
     <!-- persian styles -->
     
     <!-- rss -->
     
     
-	<!-- mathjax -->
-	
+    
 <meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="jujimeizuo · Blog" type="application/atom+xml">
 </head>
 
@@ -142,7 +142,7 @@
 </svg>
 
     <input type="search" autofocus class="search-input" id="search-input"
-      aria-label="Search" placeholder="Search articles…"
+      aria-label="Search" placeholder="Search posts &amp; tags…"
       aria-controls="search-result">
     <kbd aria-hidden="true">/</kbd>
     <button id="search-clear" type="button" aria-label="Clear search"
@@ -213,8 +213,6 @@
     <!-- styles -->
 
 
-
-
     
 <script src="/js/navigation.js"></script>
 
@@ -241,7 +239,8 @@
   $(function() {
 
     searchFunc("/search.json",
-      'search-input', 'search-result');
+      'search-input', 'search-result',
+      {"Systems & Storage":["系统与存储","系统和存储"],"AI & Robotics":["人工智能与机器人","机器人","人工智能","AI"],"Programming":["编程","程序设计"],"Algorithms":["算法"],"Computer Science":["计算机科学","计算机基础"],"Life & Notes":["生活随笔","生活","随笔"],"Kernel":["内核"],"Storage":["存储"],"Docker":["容器"],"Kubernetes":["K8s"],"Networking":["计算机网络","网络编程"],"Databases":["数据库","database"],"Message Queues":["消息队列","MQ"],"Deep Learning":["深度学习"],"SLAM":["同步定位与建图"],"LLM":["大模型","大语言模型"],"Computer Vision":["计算机视觉","CV"],"3D Vision":["三维视觉","3D视觉"],"Machine Learning":["机器学习","ML"],"C++":["cpp","C＋＋"],"C":["C语言"],"Go":["golang","Go语言"],"Spring Boot":["SpringBoot"],"GitHub Actions":["GitHubActions"],"Desktop Development":["桌面应用开发"],"ACM":["算法竞赛","程序设计竞赛","ICPC"],"Data Structures":["数据结构","data structure"],"Dynamic Programming":["动态规划","动规","DP"],"Number Theory":["数论"],"Graph Theory":["图论"],"Mathematics":["数学","math"],"Binary Search":["二分查找","二分"],"Bit Manipulation":["位运算"],"Combinatorics":["组合数学"],"Construction":["构造"],"Game Theory":["博弈论","博弈"],"Geometry":["几何","计算几何"],"Greedy":["贪心"],"Network Flow":["网络流"],"Polynomials":["多项式"],"Prefix Sums":["前缀和"],"Probability":["概率","概率论"],"Strings":["字符串"],"Trees":["树"],"Two Pointers":["双指针"],"Computer Architecture":["计算机组成原理","计组","计算机体系结构"],"Operating Systems":["操作系统","OS","operating system"],"Image Processing":["数字图像处理","图像处理"],"HPC":["高性能计算"],"Exam Prep":["考研"],"Running":["跑步","马拉松"],"Career":["求职","校招"],"Research":["科研","论文"],"Tools":["工具"],"Contest Reports":["比赛总结","赛后总结"],"Interviews":["面试","笔试"]});
 
   });
   </script>
