@@ -41,8 +41,12 @@
     
     
     
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
     
-    <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
+    
+    <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
+    
+    <category term="Operating Systems" scheme="https://blog.jujimeizuo.cn/tags/Operating-Systems/"/>
     
   </entry>
   
@@ -63,8 +67,12 @@
     
     
     
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
     
-    <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
+    
+    <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
+    
+    <category term="Operating Systems" scheme="https://blog.jujimeizuo.cn/tags/Operating-Systems/"/>
     
   </entry>
   
@@ -84,6 +92,8 @@
       
     
     
+    
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
     
     
     <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
@@ -107,8 +117,12 @@
     
     
     
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
+    
     
     <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
+    
+    <category term="Kubernetes" scheme="https://blog.jujimeizuo.cn/tags/Kubernetes/"/>
     
   </entry>
   
@@ -128,6 +142,8 @@
       
     
     
+    
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
     
     
     <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
@@ -151,6 +167,8 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
+    
     
     <category term="Running" scheme="https://blog.jujimeizuo.cn/tags/Running/"/>
     
@@ -173,6 +191,12 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
+    
+    
+    <category term="Interviews" scheme="https://blog.jujimeizuo.cn/tags/Interviews/"/>
+    
+    <category term="Career" scheme="https://blog.jujimeizuo.cn/tags/Career/"/>
     
   </entry>
   
@@ -193,8 +217,10 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
     
-    <category term="paper" scheme="https://blog.jujimeizuo.cn/tags/paper/"/>
+    
+    <category term="Research" scheme="https://blog.jujimeizuo.cn/tags/Research/"/>
     
   </entry>
   
@@ -216,10 +242,14 @@
     
     
     
+    <category term="AI &amp; Robotics" scheme="https://blog.jujimeizuo.cn/categories/ai-robotics/"/>
     
-    <category term="cv" scheme="https://blog.jujimeizuo.cn/tags/cv/"/>
     
-    <category term="slam" scheme="https://blog.jujimeizuo.cn/tags/slam/"/>
+    <category term="Computer Vision" scheme="https://blog.jujimeizuo.cn/tags/cv/"/>
+    
+    <category term="3D Vision" scheme="https://blog.jujimeizuo.cn/tags/3dCV/"/>
+    
+    <category term="SLAM" scheme="https://blog.jujimeizuo.cn/tags/slam/"/>
     
   </entry>
   
@@ -240,6 +270,10 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
+    
+    
+    <category term="Research" scheme="https://blog.jujimeizuo.cn/tags/Research/"/>
     
   </entry>
   
@@ -260,6 +294,10 @@
     
     
     
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
+    
+    
+    <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
     
     <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
     
@@ -281,6 +319,8 @@
       
     
     
+    
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
     
     
     <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
@@ -305,6 +345,8 @@
     
     
     
+    <category term="AI &amp; Robotics" scheme="https://blog.jujimeizuo.cn/categories/ai-robotics/"/>
+    
     
     <category term="Deep Learning" scheme="https://blog.jujimeizuo.cn/tags/Deep-Learning/"/>
     
@@ -327,8 +369,14 @@
     
     
     
+    <category term="AI &amp; Robotics" scheme="https://blog.jujimeizuo.cn/categories/ai-robotics/"/>
+    
     
     <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
+    
+    <category term="Computer Vision" scheme="https://blog.jujimeizuo.cn/tags/cv/"/>
+    
+    <category term="3D Vision" scheme="https://blog.jujimeizuo.cn/tags/3dCV/"/>
     
   </entry>
   
@@ -349,10 +397,14 @@
     
     
     
+    <category term="AI &amp; Robotics" scheme="https://blog.jujimeizuo.cn/categories/ai-robotics/"/>
+    
     
     <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
     
-    <category term="opencv" scheme="https://blog.jujimeizuo.cn/tags/opencv/"/>
+    <category term="Computer Vision" scheme="https://blog.jujimeizuo.cn/tags/cv/"/>
+    
+    <category term="OpenCV" scheme="https://blog.jujimeizuo.cn/tags/opencv/"/>
     
   </entry>
   
@@ -373,8 +425,10 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
     
-    <category term="utils" scheme="https://blog.jujimeizuo.cn/tags/utils/"/>
+    
+    <category term="Tools" scheme="https://blog.jujimeizuo.cn/tags/Tools/"/>
     
   </entry>
   
@@ -396,8 +450,10 @@
     
     
     
+    <category term="Programming" scheme="https://blog.jujimeizuo.cn/categories/programming/"/>
     
-    <category term="utils" scheme="https://blog.jujimeizuo.cn/tags/utils/"/>
+    
+    <category term="Python" scheme="https://blog.jujimeizuo.cn/tags/python/"/>
     
   </entry>
   
@@ -415,6 +471,10 @@
     
     
     
+    <category term="Systems &amp; Storage" scheme="https://blog.jujimeizuo.cn/categories/systems-storage/"/>
+    
+    
+    <category term="Storage" scheme="https://blog.jujimeizuo.cn/tags/Storage/"/>
     
     <category term="Linux" scheme="https://blog.jujimeizuo.cn/tags/linux/"/>
     
@@ -437,8 +497,10 @@
     
     
     
+    <category term="Life &amp; Notes" scheme="https://blog.jujimeizuo.cn/categories/life-notes/"/>
     
-    <category term="utils" scheme="https://blog.jujimeizuo.cn/tags/utils/"/>
+    
+    <category term="Tools" scheme="https://blog.jujimeizuo.cn/tags/Tools/"/>
     
   </entry>
   
@@ -459,8 +521,14 @@
     
     
     
+    <category term="Algorithms" scheme="https://blog.jujimeizuo.cn/categories/algorithms/"/>
+    
     
     <category term="ACM" scheme="https://blog.jujimeizuo.cn/tags/ACM/"/>
+    
+    <category term="Dynamic Programming" scheme="https://blog.jujimeizuo.cn/tags/Dynamic-Programming/"/>
+    
+    <category term="Bit Manipulation" scheme="https://blog.jujimeizuo.cn/tags/Bit-Manipulation/"/>
     
   </entry>
   

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="Hi, I&#39;m Zetao Feng（jujimeizuo）.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="jujimeizuo · Blog">
+<meta property="og:url" content="https://blog.jujimeizuo.cn/tags/Trees/">
+<meta property="og:site_name" content="jujimeizuo · Blog">
+<meta property="og:description" content="Hi, I&#39;m Zetao Feng（jujimeizuo）.">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="jujimeizuo">
+<meta name="twitter:card" content="summary">
+    
+    <link rel="canonical" href="https://blog.jujimeizuo.cn/tags/Trees/">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>Tag: Trees</title>
+    <!-- async scripts -->
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/regular-483ea36f6a540cd9.woff2" crossorigin>
+    <style>
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/regular-483ea36f6a540cd9.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+      @font-face { font-family: "Maple Mono"; src: url("/fonts/bold-61e542c4593dafde.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+      @font-face { font-family: "Blog WenKai"; src: url("/fonts/home-544d5458f9562bd3.woff2") format("woff2"); font-display: swap; }
+    </style>
+    <link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/fonts/wenkai-03f66fbc8c50b204.css"></noscript>
+    <script>
+      if ('serviceWorker' in navigator && window.isSecureContext) {
+        window.addEventListener('load', function () {
+          const sw = navigator.serviceWorker;
+          const firstVisit = !sw.controller;
+          sw.register('/font-cache.js').then(async function () {
+            if (!firstVisit) return;
+            const registration = await sw.ready;
+            await document.fonts.ready;
+            const urls = performance.getEntriesByType('resource').map(entry => entry.name)
+              .filter(url => url.startsWith(registration.scope + 'fonts/'));
+            registration.active.postMessage({ type: 'cache-fonts', urls });
+          }).catch(error => console.warn('Font cache unavailable', error));
+        }, { once: true });
+      }
+    </script>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+	<!-- mathjax -->
+	
+<meta name="generator" content="Hexo 7.1.1"><link rel="alternate" href="/atom.xml" title="jujimeizuo · Blog" type="application/atom+xml">
+</head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+    <div class="content index py4 ">
+        
+          <header id="header">
+  <a class="u-url u-uid" href="/">
+  
+    
+      <img id="logo" alt class="u-logo" src="/images/logo.png" />
+    
+  
+    <div id="title">
+      <h1 class="p-name">jujimeizuo · Blog</h1>
+    </div>
+  </a>
+  <nav id="nav" aria-label="Main">
+    <button id="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+    <ul id="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+</ul>
+    <a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+
+  </nav>
+</header>
+
+        
+        <div id="archive">
+  
+    <div class="topic-heading">
+      <h2>Trees <small>19</small></h2>
+      <a href="/tags/">Tags</a>
+    </div>
+    
+  
+  <ul class="post-list">
+    
+    
+    
+    
+      
+      
+      
+      
+        <li class="post-year"><h2>2021</h2></li>
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-05-11T12:41:55.000Z" class="dt-published" itemprop="datePublished">2021-05-11</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/05/11/tree-distance-tree-chairman-tree/">【牛客】树的距离 树上主席树</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-27T03:51:36.000Z" class="dt-published" itemprop="datePublished">2021-03-27</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/27/51nod1588/">51nod1588 幸运树 树形dp统计树上方案数</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-25T09:08:43.000Z" class="dt-published" itemprop="datePublished">2021-03-25</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/25/p2458-sdoi2006/">P2458 [SDOI2006]保安站岗 树形dp最小费用覆盖点</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-25T03:05:23.000Z" class="dt-published" itemprop="datePublished">2021-03-25</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/25/2018-nowcoder-guoqing-day3-b-tree/">2018牛客国庆集训派对Day3 B-Tree 树形dp+组合计数+假换根</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-25T01:16:42.000Z" class="dt-published" itemprop="datePublished">2021-03-25</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/25/2018-icpc-ningxia-factories/">2018 ICPC宁夏Factories 树形dp</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-24T08:01:02.000Z" class="dt-published" itemprop="datePublished">2021-03-24</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/24/codeforces-855c/">CodeForces 855C Helga Hufflepuff‘s Cup 树形dp</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-22T05:04:27.000Z" class="dt-published" itemprop="datePublished">2021-03-22</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/22/2020-icpc-nanjing-monster-hunter/">2020ICPC南京站 Monster Hunter 树上背包</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-22T02:54:14.000Z" class="dt-published" itemprop="datePublished">2021-03-22</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/22/luogu-p1273/">P1273 有线电视网 树上背包</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-21T08:47:11.000Z" class="dt-published" itemprop="datePublished">2021-03-21</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/21/codeforces-round-398-div-2-c/">Codeforces Round 398 Div2 C</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-21T07:09:04.000Z" class="dt-published" itemprop="datePublished">2021-03-21</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/21/luogu-p1272/">P1272 重建道路 树上背包</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-12T05:57:52.000Z" class="dt-published" itemprop="datePublished">2021-03-12</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/12/codeforces-round-603-div-2-f/">Codeforces Round 603 Div2 F</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-03-06T04:21:52.000Z" class="dt-published" itemprop="datePublished">2021-03-06</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/03/06/2020-ccpc-weihai-c/">2020年CCPC威海站 C. Rencontre 树形dp求块类任意两点距离和</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2021-02-03T12:20:56.000Z" class="dt-published" itemprop="datePublished">2021-02-03</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2021/02/03/2021-nowcoder-hanjia-2-f/">【2021牛客寒假第二场】F题 牛牛与交换排序 平衡树区间翻转</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+        <li class="post-year"><h2>2020</h2></li>
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-12-23T08:37:18.000Z" class="dt-published" itemprop="datePublished">2020-12-23</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/12/23/2019-icpc-nanchang-yaoqing-j/">2019南昌邀请赛网络赛 J题 Distance on the tree 边权树剖 + 树上DFS序建主席树</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-12-20T12:21:35.000Z" class="dt-published" itemprop="datePublished">2020-12-20</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/12/20/hdu-5274/">HDU 5274 Dylans loves tree 树链剖分</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-12-18T09:25:20.000Z" class="dt-published" itemprop="datePublished">2020-12-18</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/12/18/luogu-p3979/">P3979 遥远的国度 树剖换根</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-12-10T06:22:18.000Z" class="dt-published" itemprop="datePublished">2020-12-10</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/12/10/2020-nowcoder-shujia7-c/">【2020年牛客暑假第七场】C题 A National Pandemic</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-12-04T08:42:44.000Z" class="dt-published" itemprop="datePublished">2020-12-04</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/12/04/spoj-cot-count-on-a-tree-%E6%A0%91%E4%B8%8A%E4%B8%BB%E5%B8%AD%E6%A0%91-lca/">SPOJ COT Count on a tree 树上主席树 + LCA</a>
+    
+
+
+</span>
+      </li>
+    
+      
+      
+      
+      
+      <li class="post-item">
+        
+    <div class="meta">
+      
+        
+          <time datetime="2020-11-12T12:11:04.000Z" class="dt-published" itemprop="datePublished">2020-11-12</time>
+        
+      
+    </div>
+
+
+        <span>
+    
+        <a class="" href="/2020/11/12/2020-zhejiang-shengsai-e/">2020浙江省赛E Easy DP Problem 主席树</a>
+    
+
+
+</span>
+      </li>
+    
+  </ul>
+  
+
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2020-2026
+    jujimeizuo
+    <br>
+    <a target="_blank" rel="noopener" href="http://beian.miit.gov.cn/">浙&thinsp;ICP&thinsp;备&thinsp;2021035172&thinsp;号-1</a>
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul class="nav-links">
+  <li><a class="nav-link" href="/">Home</a></li>
+
+  <li><a class="nav-link" href="/archives/" aria-current="location">Writing</a></li>
+
+  <li><a class="nav-link" href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener">Notes<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://github.com/jujimeizuo/" target="_blank" rel="noopener">Projects<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+  <li><a class="nav-link" href="https://jujimeizuo.cn/" target="_blank" rel="noopener">About<span class="nav-arrow" aria-hidden="true">↗</span></a></li>
+
+<li><a class="nav-search" href="/search/" aria-label="Search" title="Search (/)" aria-keyshortcuts="/">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/>
+</svg>
+
+</a>
+</li></ul>
+    </nav>
+    
+      
+      <div class="site-stats" title="历史统计快照">
+        <span>本站总访问量 <span id="site-pv">21124</span> 次</span>
+        <span><span aria-hidden="true">|</span> 本站访客数 <span id="site-uv">18681</span> 人</span>
+      </div>
+      <script defer src="/js/footer.js"></script>
+    
+  </div>
+  
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+
+    
+<script src="/js/navigation.js"></script>
+
+
+
+
+
+
+<!-- clipboard -->
+
+
+<!-- search -->
+
+<!-- Google Analytics -->
+
+
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-GNY9KG3NWK');
+      window.addEventListener('load', function() {
+        var script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-GNY9KG3NWK';
+        script.async = true;
+        document.head.appendChild(script);
+      }, { once: true });
+  </script>
+
+
+<!-- Baidu Analytics -->
+
+  <script type="text/javascript">
+        var _hmt = _hmt || [];
+        window.addEventListener('load', function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?ef9689758a12d2cdf6b9e8642a8604d9";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        }, { once: true });
+        </script>
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+
+</body>
+</html>
