@@ -12,84 +12,131 @@ if (!!$.prototype.justifiedGallery) {
 
 $(document).ready(function() {
 
-  /**
-   * Controls the different versions of  the menu in blog post articles 
-   * for Desktop, tablet and mobile.
-   */
   if ($("#header-post").length) {
-    var menu = $("#menu");
-    var nav = $("#menu > #nav");
+    var menu = $("#header-post #menu");
     var menuIcon = $("#menu-icon, #menu-icon-tablet");
+    var wide = window.matchMedia("(min-width: 1440px)");
+    var toc = menu.find("#toc")[0];
+    var lastScrolled;
+    var syncToc = toc && setupToc(toc);
 
-    /**
-     * Keep the menu in sync when a window crosses the desktop breakpoint.
-     */
-    var wideLayout = null;
+    function setMenu(open) {
+      menu.toggleClass("is-open", open);
+      menuIcon.toggleClass("active", open).attr("aria-expanded", String(open));
+      if (open && syncToc) syncToc();
+    }
+
     function syncMenuLayout() {
-      var isWide = $(window).width() >= 1440;
-      if (isWide === wideLayout) return;
-
-      wideLayout = isWide;
-      if (isWide) {
-        menu.show();
-        nav.show();
-        menuIcon.addClass("active");
-      } else {
-        menu.hide();
-        menuIcon.removeClass("active");
-      }
+      syncShortcuts();
+      setMenu(wide.matches);
     }
     syncMenuLayout();
-    $(window).on("resize", syncMenuLayout);
+    wide.addEventListener("change", syncMenuLayout);
 
-    /**
-     * Display the menu if the menu icon is clicked.
-     */
     menuIcon.click(function() {
-      if (menu.is(":hidden")) {
-        menu.show();
-        menuIcon.addClass("active");
-      } else {
-        menu.hide();
-        menuIcon.removeClass("active");
-      }
+      setMenu(!menu.hasClass("is-open"));
       return false;
     });
 
     menu.on("click", "#toc a", function() {
-      if ($(window).width() < 1440) {
-        menu.hide();
-        menuIcon.removeClass("active");
-      }
+      if (!wide.matches) setMenu(false);
     });
 
-    /**
-     * Add a scroll listener to the menu to hide/show the navigation links.
-     */
-    if (menu.length) {
-      $(window).on("scroll", function() {
-        var topDistance = document.documentElement.scrollTop;
-        // var topDistance = menu.offset().top;
+    // Keep the tablet menu reachable alongside the back-to-top shortcut.
+    function syncShortcuts(event) {
+      var scrolled = document.documentElement.scrollTop > 100;
+      if (event && scrolled === lastScrolled) return;
+      lastScrolled = scrolled;
+      menu.children("#nav").toggle(wide.matches || !scrolled || !toc);
+      $("#top-icon-tablet").toggle(scrolled);
+    }
+    $(window).on("scroll", syncShortcuts);
 
-        // hide only the navigation links on desktop
-        if ($(window).width() >= 1440) {
-          nav.show();
-        } else if (!nav.is(":visible") && topDistance < 50) {
-          nav.show();
-        } else if (nav.is(":visible") && topDistance > 100) {
-          nav.hide();
-        }
-
-        // on tablet, hide the navigation icon as well and show a "scroll to top
-        // icon" instead
-        if ( ! $( "#menu-icon" ).is(":visible") && topDistance < 50 ) {
-          $("#menu-icon-tablet").show();
-          $("#top-icon-tablet").hide();
-        } else if (! $( "#menu-icon" ).is(":visible") && topDistance > 100) {
-          $("#menu-icon-tablet").hide();
-          $("#top-icon-tablet").show();
-        }
+    function setupToc(toc) {
+      var entries = [];
+      toc.querySelectorAll('.toc-link[href^="#"]').forEach(function(link) {
+        var heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (heading) entries.push({ link, heading, chapter: link.closest(".toc > li") });
       });
+      if (!entries.length) return;
+
+      // Fold only the first level. Each chapter keeps its full hierarchy.
+      var toggles = new Map();
+      var current;
+      var marked;
+      function mark(link) {
+        if (marked === link) return;
+        if (marked) marked.removeAttribute("aria-current");
+        marked = link;
+        marked.setAttribute("aria-current", "location");
+      }
+      function expand(chapter, open) {
+        var button = toggles.get(chapter);
+        if (!button) return;
+        button.setAttribute("aria-expanded", String(open));
+        chapter.querySelector(".toc-child").hidden = !open;
+      }
+      if (entries.length > 15) {
+        toc.querySelectorAll(".toc > li > .toc-child").forEach(function(list) {
+          var chapter = list.parentElement;
+          var link = chapter.querySelector(".toc-link");
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "toc-toggle";
+          button.setAttribute("aria-label", link.textContent.trim());
+          button.addEventListener("click", function() {
+            expand(chapter, list.hidden);
+            // Keep the reading position visible even when its chapter is folded.
+            if (current && current.chapter === chapter) mark(list.hidden ? link : current.link);
+          });
+          chapter.insertBefore(button, link);
+          toggles.set(chapter, button);
+          expand(chapter, false);
+        });
+      }
+
+      function update(force) {
+        if (!menu.hasClass("is-open")) return;
+        // Find the last heading past the article's anchor offset, even after a jump.
+        var low = 0;
+        var high = entries.length;
+        while (low + 1 < high) {
+          var mid = Math.floor((low + high) / 2);
+          if (entries[mid].heading.getBoundingClientRect().top <= 40) low = mid;
+          else high = mid;
+        }
+        var root = document.documentElement;
+        var atEnd = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
+        var next = atEnd ? entries[entries.length - 1] : entries[low];
+        if (next === current && !force) return;
+        if (current && current.chapter !== next.chapter) expand(current.chapter, false);
+        current = next;
+        mark(current.link);
+        expand(current.chapter, true);
+
+        // Scroll only the outline, never the page or the reader's focus.
+        var panel = wide.matches ? toc : menu[0];
+        var bounds = panel.getBoundingClientRect();
+        var row = current.link.getBoundingClientRect();
+        if (row.top < bounds.top || row.bottom > bounds.bottom) {
+          panel.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
+        }
+      }
+
+      var pending = false;
+      function schedule() {
+        if (pending || !menu.hasClass("is-open")) return;
+        pending = true;
+        requestAnimationFrame(function() {
+          pending = false;
+          update(false);
+        });
+      }
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", function() { update(true); });
+      var article = document.querySelector("article.post");
+      if (article && window.ResizeObserver) new ResizeObserver(schedule).observe(article);
+      return function() { update(true); };
     }
 
     /**

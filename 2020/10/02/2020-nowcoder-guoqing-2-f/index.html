@@ -156,7 +156,6 @@
 
     </div>
     
-    
       <div id="toc">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E6%84%8F"><span class="toc-number">1.</span> <span class="toc-text">题意</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%9D%E8%B7%AF"><span class="toc-number">2.</span> <span class="toc-text">思路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Code-71MS"><span class="toc-number">3.</span> <span class="toc-text">Code(71MS)</span></a></li></ol>
       </div>
@@ -167,8 +166,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -206,7 +204,7 @@
   <div class="content e-content" itemprop="articleBody">
     <p>传送门：<a target="_blank" rel="noopener" href="https://ac.nowcoder.com/acm/contest/7818/F">https://ac.nowcoder.com/acm/contest/7818/F</a></p>
 <h2 id="题意"><a href="#题意" class="headerlink" title="题意"></a>题意</h2><p>给一个N * N的矩阵，每一位上都是1，求所有子矩阵的权值之和。</p>
-<h2 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h2><p>$设n = 3；$ 考虑子矩阵大小为$i * j$的个数$x$，即该大小的所有子矩阵的权值为$x* i * j$。 $1 * 2$子矩阵:每行个数为$2$个，有$3$列，即总权值为$2 * 3 * （1 * 2）–2 * 3$为该矩阵在n*n矩阵中的个数，$1 * 2$为该子矩阵里的权值。 $2 <em>3$子矩阵：每两行有$1$个，一共$2$个两行，权值为$2</em> 3$，即总权值为$1 * 2 * 2 * 3$。</p>
+<h2 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h2><p>$设n = 3；$ 考虑子矩阵大小为$i * j$的个数$x$，即该大小的所有子矩阵的权值为$x* i * j$。 $1 * 2$子矩阵:每行个数为$2$个，有$3$列，即总权值为$2 * 3 * （1 * 2）–2 * 3$为该矩阵在n*n矩阵中的个数，$1 * 2$为该子矩阵里的权值。 $2 _3$子矩阵：每两行有$1$个，一共$2$个两行，权值为$2_ 3$，即总权值为$1 * 2 * 2 * 3$。</p>
 <p>根据上面推导出：在$n*n$的矩阵中，有$i*j$子矩阵的个数为$(n - i + 1) * (n - j + 1)$，即总权值为$(n - i + 1) * (n - j + 1) * i * j$。 即总答案为： $$ans=\sum_{i=1}^n\sum_{j=1}^n(n - i + 1) * (n - j + 1) * i * j$$</p>
 <p>$$ans=[\sum_{i=1}^n(n-i+1)i]^2$$</p>
 <p>$$ans=[\frac{n^2(n+1)}{2}-\frac{n(n+1)(2n+1)}{6}+\frac{n(n+1)}{2}]^2$$</p>
@@ -282,7 +280,6 @@
 </ul>
     </div>
 
-    
     
       <div id="toc-footer" style="display: none">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A2%98%E6%84%8F"><span class="toc-number">1.</span> <span class="toc-text">题意</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%9D%E8%B7%AF"><span class="toc-number">2.</span> <span class="toc-text">思路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Code-71MS"><span class="toc-number">3.</span> <span class="toc-text">Code(71MS)</span></a></li></ol>

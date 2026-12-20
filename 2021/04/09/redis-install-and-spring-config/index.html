@@ -152,9 +152,8 @@
 
     </div>
     
-    
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Window%E5%AE%89%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">Window安装</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%BE%E7%BD%AE%E5%AF%86%E7%A0%81"><span class="toc-number">1.0.1.</span> <span class="toc-text">设置密码</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Spring%E9%85%8D%E7%BD%AE"><span class="toc-number">1.0.2.</span> <span class="toc-text">Spring配置</span></a></li></ol></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Window%E5%AE%89%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">Window安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BE%E7%BD%AE%E5%AF%86%E7%A0%81"><span class="toc-number">1.1.</span> <span class="toc-text">设置密码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Spring%E9%85%8D%E7%BD%AE"><span class="toc-number">1.2.</span> <span class="toc-text">Spring配置</span></a></li></ol></li></ol>
       </div>
     
   </div>
@@ -163,8 +162,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -211,7 +209,7 @@
 
 <p><img src="/images/2021/04/20210409110023750.jpg" loading="lazy" decoding="async" width="669" height="426"></p>
 <p>恭喜你，已经安装成功，可以ping一下看看是否正确。</p>
-<h4 id="设置密码"><a href="#设置密码" class="headerlink" title="设置密码"></a>设置密码</h4><p>redis密码设置有两种方式，一种需要重启redis服务，一种不需要重启redis服务。</p>
+<h3 id="设置密码"><a href="#设置密码" class="headerlink" title="设置密码"></a>设置密码</h3><p>redis密码设置有两种方式，一种需要重启redis服务，一种不需要重启redis服务。</p>
 <p>首先，介绍一下需要重启redis服务的设置方式 即找到redis的配置文件—redis.conf文件，然后修改里面的requirepass，这个本来是注释起来了的，将注释去掉，并将后面对应的字段设置成自己想要的密码，保存退出。重启redis服务，即可。</p>
 <p><img src="/images/2021/04/20210409110145570.png" loading="lazy" decoding="async" width="557" height="193"></p>
 <p>我这里是设置密码成了123 然后是不需要重启redis服务的密码设置方式 这种相对简单，连接redis之后，通过命令设置，如下：</p>
@@ -226,7 +224,7 @@
 <p>检查服务是否运行：</p>
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">redis 127.0.0.1:6379&gt; AUTH <span class="string">"password"</span></span><br><span class="line">OK</span><br><span class="line">redis 127.0.0.1:6379&gt; PING</span><br><span class="line">PONG</span><br></pre></td></tr></tbody></table></figure>
 
-<h4 id="Spring配置"><a href="#Spring配置" class="headerlink" title="Spring配置"></a>Spring配置</h4><p>打开一个spring项目，打开properties文件，输入以下：</p>
+<h3 id="Spring配置"><a href="#Spring配置" class="headerlink" title="Spring配置"></a>Spring配置</h3><p>打开一个spring项目，打开properties文件，输入以下：</p>
 <figure class="highlight java"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">spring.redis.host = localhost <span class="comment">// ip地址</span></span><br><span class="line">spring.redis.port = <span class="number">6379</span> <span class="comment">// redis端口</span></span><br><span class="line">spring.redis.password=password <span class="comment">// 密码</span></span><br><span class="line">spring.redis.jedis.pool.max-active=<span class="number">8</span> <span class="comment">// 开放最大数</span></span><br></pre></td></tr></tbody></table></figure>
 
 <p>到现在，已经没有问题，就是如何使用Redis命令和配合项目的问题了。 具体请自行百度。</p>
@@ -301,9 +299,8 @@
     </div>
 
     
-    
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Window%E5%AE%89%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">Window安装</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%BE%E7%BD%AE%E5%AF%86%E7%A0%81"><span class="toc-number">1.0.1.</span> <span class="toc-text">设置密码</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Spring%E9%85%8D%E7%BD%AE"><span class="toc-number">1.0.2.</span> <span class="toc-text">Spring配置</span></a></li></ol></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Window%E5%AE%89%E8%A3%85"><span class="toc-number">1.</span> <span class="toc-text">Window安装</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%BE%E7%BD%AE%E5%AF%86%E7%A0%81"><span class="toc-number">1.1.</span> <span class="toc-text">设置密码</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Spring%E9%85%8D%E7%BD%AE"><span class="toc-number">1.2.</span> <span class="toc-text">Spring配置</span></a></li></ol></li></ol>
       </div>
     
 

@@ -145,9 +145,8 @@
 
     </div>
     
-    
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#Sol-go"><span class="toc-number">1.</span> <span class="toc-text">Sol.go</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Sol-test-go"><span class="toc-number">2.</span> <span class="toc-text">Sol_test.go</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Sol-go"><span class="toc-number">1.</span> <span class="toc-text">Sol.go</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Sol-test-go"><span class="toc-number">2.</span> <span class="toc-text">Sol_test.go</span></a></li></ol>
       </div>
     
   </div>
@@ -156,8 +155,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -198,9 +196,9 @@
 <blockquote>
 <p>用最基本的fmt.Scanln()当然可以，这里提供一种解决方法，用bufio处理，将输入输出转换成go_test。</p>
 </blockquote>
-<h3 id="Sol-go"><a href="#Sol-go" class="headerlink" title="Sol.go"></a>Sol.go</h3><figure class="highlight go"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> main</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">    <span class="string">"bufio"</span></span><br><span class="line">    <span class="string">"fmt"</span></span><br><span class="line">    <span class="string">"io"</span></span><br><span class="line">    <span class="string">"os"</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">Sol</span><span class="params">(_r io.Reader, _w io.Writer)</span></span> {</span><br><span class="line">    in := bufio.NewReader(_r)</span><br><span class="line">    out := bufio.NewWriter(_w)</span><br><span class="line">    <span class="keyword">defer</span> out.Flush()</span><br><span class="line"></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">main</span><span class="params">()</span></span> { Sol(os.Stdin, os.Stdout) }</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="Sol-go"><a href="#Sol-go" class="headerlink" title="Sol.go"></a>Sol.go</h2><figure class="highlight go"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> main</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">    <span class="string">"bufio"</span></span><br><span class="line">    <span class="string">"fmt"</span></span><br><span class="line">    <span class="string">"io"</span></span><br><span class="line">    <span class="string">"os"</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">Sol</span><span class="params">(_r io.Reader, _w io.Writer)</span></span> {</span><br><span class="line">    in := bufio.NewReader(_r)</span><br><span class="line">    out := bufio.NewWriter(_w)</span><br><span class="line">    <span class="keyword">defer</span> out.Flush()</span><br><span class="line"></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">main</span><span class="params">()</span></span> { Sol(os.Stdin, os.Stdout) }</span><br></pre></td></tr></tbody></table></figure>
 
-<h3 id="Sol-test-go"><a href="#Sol-test-go" class="headerlink" title="Sol_test.go"></a>Sol_test.go</h3><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">输入（inputCopy）</span><br><span class="line">输出（outputCopy）</span><br></pre></td></tr></tbody></table></figure>
+<h2 id="Sol-test-go"><a href="#Sol-test-go" class="headerlink" title="Sol_test.go"></a>Sol_test.go</h2><figure class="highlight plaintext"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">输入（inputCopy）</span><br><span class="line">输出（outputCopy）</span><br></pre></td></tr></tbody></table></figure>
 
 <figure class="highlight go"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> main</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> (</span><br><span class="line">    <span class="string">"testing"</span></span><br><span class="line">    <span class="string">"github.com/EndlessCheng/codeforces-go/main/testutil"</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">TestSol</span><span class="params">(t *testing.T)</span></span> {</span><br><span class="line">    <span class="comment">// just copy from website</span></span><br><span class="line">    rawText := <span class="string">`</span></span><br><span class="line"><span class="string">inputCopy</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">outputCopy</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">`</span></span><br><span class="line">    testutil.AssertEqualCase(t, rawText, <span class="number">0</span>, Sol)</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
     <aside class="post-copyright" aria-label="文章出处">
@@ -273,9 +271,8 @@
     </div>
 
     
-    
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#Sol-go"><span class="toc-number">1.</span> <span class="toc-text">Sol.go</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Sol-test-go"><span class="toc-number">2.</span> <span class="toc-text">Sol_test.go</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Sol-go"><span class="toc-number">1.</span> <span class="toc-text">Sol.go</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Sol-test-go"><span class="toc-number">2.</span> <span class="toc-text">Sol_test.go</span></a></li></ol>
       </div>
     
 

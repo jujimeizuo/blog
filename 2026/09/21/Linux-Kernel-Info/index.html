@@ -143,7 +143,6 @@
 
     </div>
     
-    
       <div id="toc">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#proc%EF%BC%9A%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%E5%92%8C%E8%BF%9B%E7%A8%8B%E8%A7%86%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">&#x2F;proc：运行状态和进程视图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#sys%EF%BC%9A%E5%86%85%E6%A0%B8%E5%AF%B9%E8%B1%A1%E5%92%8C%E8%AE%BE%E5%A4%87%E6%A8%A1%E5%9E%8B"><span class="toc-number">2.</span> <span class="toc-text">&#x2F;sys：内核对象和设备模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#debugfs%EF%BC%9A%E7%81%B5%E6%B4%BB%E4%BD%86%E4%B8%8D%E7%A8%B3%E5%AE%9A%E7%9A%84%E8%B0%83%E8%AF%95%E6%8E%A5%E5%8F%A3"><span class="toc-number">3.</span> <span class="toc-text">debugfs：灵活但不稳定的调试接口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#tracefs%EF%BC%9A%E4%B8%93%E9%97%A8%E7%94%A8%E4%BA%8E%E5%86%85%E6%A0%B8%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.</span> <span class="toc-text">tracefs：专门用于内核跟踪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dmesg%EF%BC%9A%E8%AF%BB%E5%8F%96%E5%86%85%E6%A0%B8%E6%97%A5%E5%BF%97"><span class="toc-number">5.</span> <span class="toc-text">dmesg：读取内核日志</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E4%BB%AC%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">6.</span> <span class="toc-text">它们之间的关系</span></a></li></ol>
       </div>
@@ -154,8 +153,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -192,7 +190,7 @@
 
   <div class="content e-content" itemprop="articleBody">
     <p>Linux 内核把内部状态以“文件、目录或日志”的形式开放给用户空间。多数文件并不存储在磁盘上，而是访问时由内核动态生成。</p>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>接口</th>
@@ -225,7 +223,7 @@
 <td>读取内核环形日志缓冲区，并非文件系统</td>
 <td>启动日志、驱动报错、硬件异常</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2 id="proc：运行状态和进程视图"><a href="#proc：运行状态和进程视图" class="headerlink" title="/proc：运行状态和进程视图"></a><code>/proc</code>：运行状态和进程视图</h2><p><code>/proc</code> 是 <code>procfs</code> 虚拟文件系统。它最初主要用于暴露进程信息，后来也加入了大量系统级信息。</p>
 <p>每个进程通常对应一个数字目录：</p>
 <figure class="highlight text"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">/proc/1234/</span><br><span class="line">├── cmdline    # 启动命令</span><br><span class="line">├── cwd        # 当前工作目录</span><br><span class="line">├── fd/        # 已打开的文件描述符</span><br><span class="line">├── maps       # 虚拟内存映射</span><br><span class="line">├── status     # 进程状态</span><br><span class="line">└── task/      # 线程</span><br></pre></td></tr></tbody></table></figure>
@@ -370,7 +368,6 @@
 </ul>
     </div>
 
-    
     
       <div id="toc-footer" style="display: none">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#proc%EF%BC%9A%E8%BF%90%E8%A1%8C%E7%8A%B6%E6%80%81%E5%92%8C%E8%BF%9B%E7%A8%8B%E8%A7%86%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">&#x2F;proc：运行状态和进程视图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#sys%EF%BC%9A%E5%86%85%E6%A0%B8%E5%AF%B9%E8%B1%A1%E5%92%8C%E8%AE%BE%E5%A4%87%E6%A8%A1%E5%9E%8B"><span class="toc-number">2.</span> <span class="toc-text">&#x2F;sys：内核对象和设备模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#debugfs%EF%BC%9A%E7%81%B5%E6%B4%BB%E4%BD%86%E4%B8%8D%E7%A8%B3%E5%AE%9A%E7%9A%84%E8%B0%83%E8%AF%95%E6%8E%A5%E5%8F%A3"><span class="toc-number">3.</span> <span class="toc-text">debugfs：灵活但不稳定的调试接口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#tracefs%EF%BC%9A%E4%B8%93%E9%97%A8%E7%94%A8%E4%BA%8E%E5%86%85%E6%A0%B8%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.</span> <span class="toc-text">tracefs：专门用于内核跟踪</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#dmesg%EF%BC%9A%E8%AF%BB%E5%8F%96%E5%86%85%E6%A0%B8%E6%97%A5%E5%BF%97"><span class="toc-number">5.</span> <span class="toc-text">dmesg：读取内核日志</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%83%E4%BB%AC%E4%B9%8B%E9%97%B4%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">6.</span> <span class="toc-text">它们之间的关系</span></a></li></ol>

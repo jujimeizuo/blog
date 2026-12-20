@@ -159,9 +159,8 @@
 
     </div>
     
-    
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E8%87%AA%E7%84%B6%E6%95%B0%E4%B9%8B%E5%92%8C%E7%AD%89%E4%BA%8E-frac-1-12"><span class="toc-number">1.</span> <span class="toc-text">全体自然数之和等于$-\frac{1}{12}$</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E6%9E%90%E5%BB%B6%E6%8B%93"><span class="toc-number">2.</span> <span class="toc-text">解析延拓</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89"><span class="toc-number">2.0.1.</span> <span class="toc-text">定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%97%E5%AD%90"><span class="toc-number">2.0.2.</span> <span class="toc-text">栗子</span></a></li></ol></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E8%87%AA%E7%84%B6%E6%95%B0%E4%B9%8B%E5%92%8C%E7%AD%89%E4%BA%8E-frac-1-12"><span class="toc-number">1.</span> <span class="toc-text">全体自然数之和等于$-\frac{1}{12}$</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E6%9E%90%E5%BB%B6%E6%8B%93"><span class="toc-number">2.</span> <span class="toc-text">解析延拓</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89"><span class="toc-number">2.1.</span> <span class="toc-text">定义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%97%E5%AD%90"><span class="toc-number">2.2.</span> <span class="toc-text">栗子</span></a></li></ol></li></ol>
       </div>
     
   </div>
@@ -170,8 +169,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -222,10 +220,10 @@
 <p>这只是欧拉的证明方法，还有很多其他版本的证明方法后续再补充。</p>
 <p>（全体自然数之和在数学家的眼里是错误的，但是在物理学家的眼里那就不一定错误了。）</p>
 <p>到了这里，为什么全体自然数之和等于$-\frac{1}{12}$，在上一期说过，s在这个欧拉级数里必须是大于1才有意义，当s = -1的时候是无意义的，那么怎么会出现这个这个结果，答案就是解析延拓。</p>
-<h2 id="解析延拓"><a href="#解析延拓" class="headerlink" title="解析延拓"></a>解析延拓</h2><h4 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h4><p>解析：如果一个函数$f(x)$在某一点a处可导，并且在a的领域也处处可导，即这个函数$f(x)$在a点是解析的，如果$f(x)$在区域D内的任意一点都是解析的，那么$f(x)$在区域D内是解析的。</p>
+<h2 id="解析延拓"><a href="#解析延拓" class="headerlink" title="解析延拓"></a>解析延拓</h2><h3 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h3><p>解析：如果一个函数$f(x)$在某一点a处可导，并且在a的领域也处处可导，即这个函数$f(x)$在a点是解析的，如果$f(x)$在区域D内的任意一点都是解析的，那么$f(x)$在区域D内是解析的。</p>
 <p>通俗的来说，解析延拓就是将一个函数$f(x)$的定义域“扩大”，但这个“扩大”不是随意扩大，解析延拓是唯一的，条件就是$f(x)$是在一个区域内是处处可导的，那么就可以将这个区域扩大到全局，也就是局部函数-&gt;全局函数，而且也是处处可导的。处处可导是什么意思呢？就是处处是光滑。</p>
 <p>那我们来举个栗子。</p>
-<h4 id="栗子"><a href="#栗子" class="headerlink" title="栗子"></a>栗子</h4><p>我们一定看过这样的一个数列： $$1 + x + x^{2} + x^{3} + ….$$</p>
+<h3 id="栗子"><a href="#栗子" class="headerlink" title="栗子"></a>栗子</h3><p>我们一定看过这样的一个数列： $$1 + x + x^{2} + x^{3} + ….$$</p>
 <p>用等比数列求和可得(-1 &lt; x &lt; 1)：</p>
 <p>$$1 + x + x^{2} + x^{3} + …. = \frac{1}{1 - x}$$</p>
 <p>那我们先把这个函数用图像画出来，当-1 &lt; x &lt; 1时，左边是严格等于右边的，所以图像是：</p>
@@ -308,9 +306,8 @@
     </div>
 
     
-    
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E8%87%AA%E7%84%B6%E6%95%B0%E4%B9%8B%E5%92%8C%E7%AD%89%E4%BA%8E-frac-1-12"><span class="toc-number">1.</span> <span class="toc-text">全体自然数之和等于$-\frac{1}{12}$</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E6%9E%90%E5%BB%B6%E6%8B%93"><span class="toc-number">2.</span> <span class="toc-text">解析延拓</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89"><span class="toc-number">2.0.1.</span> <span class="toc-text">定义</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%A0%97%E5%AD%90"><span class="toc-number">2.0.2.</span> <span class="toc-text">栗子</span></a></li></ol></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%A8%E4%BD%93%E8%87%AA%E7%84%B6%E6%95%B0%E4%B9%8B%E5%92%8C%E7%AD%89%E4%BA%8E-frac-1-12"><span class="toc-number">1.</span> <span class="toc-text">全体自然数之和等于$-\frac{1}{12}$</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E6%9E%90%E5%BB%B6%E6%8B%93"><span class="toc-number">2.</span> <span class="toc-text">解析延拓</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%B9%89"><span class="toc-number">2.1.</span> <span class="toc-text">定义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%97%E5%AD%90"><span class="toc-number">2.2.</span> <span class="toc-text">栗子</span></a></li></ol></li></ol>
       </div>
     
 

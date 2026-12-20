@@ -145,9 +145,8 @@
 
     </div>
     
-    
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-%E7%AB%AF%E5%8F%A3%E3%80%81%E6%8E%A5%E5%8F%A3%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">1.</span> <span class="toc-text">4.1 端口、接口的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-%E4%B8%8E%E7%A8%8B%E5%BA%8F%E4%B8%AD%E6%96%AD%E6%96%B9%E5%BC%8F%E7%9B%B8%E6%AF%94%EF%BC%8CDMA%E6%96%B9%E5%BC%8F%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-number">2.</span> <span class="toc-text">4.2 与程序中断方式相比，DMA方式的特点</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-%E5%B0%8F%E7%BB%93"><span class="toc-number">3.</span> <span class="toc-text">4.3 小结</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-4-%E4%BE%8B%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">4.4 例题</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E7%AB%AF%E5%8F%A3%E3%80%81%E6%8E%A5%E5%8F%A3%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">4.1 端口、接口的区别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-%E4%B8%8E%E7%A8%8B%E5%BA%8F%E4%B8%AD%E6%96%AD%E6%96%B9%E5%BC%8F%E7%9B%B8%E6%AF%94%EF%BC%8CDMA%E6%96%B9%E5%BC%8F%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-text">4.2 与程序中断方式相比，DMA方式的特点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-%E5%B0%8F%E7%BB%93"><span class="toc-text">4.3 小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-%E4%BE%8B%E9%A2%98"><span class="toc-text">4.4 例题</span></a></li></ol>
       </div>
     
   </div>
@@ -156,8 +155,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -193,21 +191,21 @@
   
 
   <div class="content e-content" itemprop="articleBody">
-    <h4 id="4-1-端口、接口的区别"><a href="#4-1-端口、接口的区别" class="headerlink" title="4.1 端口、接口的区别"></a>4.1 端口、接口的区别</h4><p>接口(Interface)和端口(Port)是两个不同的概念。端口是指接口电路中的一些寄存器，这些寄存器分别用来存放数据信息、控制信息和状态信息，相应的端口分别称为数据端口、控制端口和状态端口。若干个端口加上相应的控制逻辑才能组成接口。CPU通过输入指令，从端口读入信息，通过输出指令，可将信息写入端口中。</p>
-<h4 id="4-2-与程序中断方式相比，DMA方式的特点"><a href="#4-2-与程序中断方式相比，DMA方式的特点" class="headerlink" title="4.2 与程序中断方式相比，DMA方式的特点"></a>4.2 与程序中断方式相比，DMA方式的特点</h4><ol>
+    <h2 id="4-1-端口、接口的区别"><a href="#4-1-端口、接口的区别" class="headerlink" title="4.1 端口、接口的区别"></a>4.1 端口、接口的区别</h2><p>接口(Interface)和端口(Port)是两个不同的概念。端口是指接口电路中的一些寄存器，这些寄存器分别用来存放数据信息、控制信息和状态信息，相应的端口分别称为数据端口、控制端口和状态端口。若干个端口加上相应的控制逻辑才能组成接口。CPU通过输入指令，从端口读入信息，通过输出指令，可将信息写入端口中。</p>
+<h2 id="4-2-与程序中断方式相比，DMA方式的特点"><a href="#4-2-与程序中断方式相比，DMA方式的特点" class="headerlink" title="4.2 与程序中断方式相比，DMA方式的特点"></a>4.2 与程序中断方式相比，DMA方式的特点</h2><ol>
 <li>从<strong>数据传送</strong>看，程序中断靠<strong>程序传送</strong>，DMA方式靠硬件传送</li>
 <li>从<strong>CPU响应时间</strong>看，程序中断方式是在一条指令执行结束时响应，而DMA方式可在命令周期内的<strong>任意</strong>存储周期结束时响应</li>
 <li>程序中断方式有<strong>处理异常事件</strong>的能力，DMA方式没有这种能力，主要用于大批数据的传送，如磁盘存取、图像处理、高速数据采集系统等，可提高数据吞吐量</li>
 <li>程序中断方式需要中断现行程序，故需保护现场；DMA方式不中断现行程序，无需保护现场</li>
 <li>DMA的优先级比程序中断优先级高</li>
 </ol>
-<h4 id="4-3-小结"><a href="#4-3-小结" class="headerlink" title="4.3 小结"></a>4.3 小结</h4><ol>
+<h2 id="4-3-小结"><a href="#4-3-小结" class="headerlink" title="4.3 小结"></a>4.3 小结</h2><ol>
 <li>I/O设备与主机信息传送的控制方式：<strong>程序查询方式、程序中断方式、DMA方式</strong></li>
 <li>计算机在执行程序的过程中，当出现异常情况或特殊请求时，计算机停止现行程序的运行，转向对这些异常情况或特殊请求对处理，处理结束后再返回到现行程序的间断处，继续执行原程序，这就是“中断”</li>
 <li>凡是能向CPU提出中断请求的各种因素统称为<strong>中断源</strong></li>
 <li>CPU总是在统一的时间，即每条指令执行阶段的最后时刻，查询所有的设备是否有中断请求</li>
 </ol>
-<h4 id="4-4-例题"><a href="#4-4-例题" class="headerlink" title="4.4 例题"></a>4.4 例题</h4><blockquote>
+<h2 id="4-4-例题"><a href="#4-4-例题" class="headerlink" title="4.4 例题"></a>4.4 例题</h2><blockquote>
 <p>5.1 I/O设备有哪些编址方式，各有何特点？</p>
 <p>统一编址：采用主存单元地址完全一样的格式，I/O设备和主存占用同一个地址空间，CPU可像访问主存一样访问I/O设备，不需要安排专门的I/O指令</p>
 <p>独立编址：有完全不同于主存地址格式的地址编码，此时I/O地址与主存地址是两个独立的空间，CPU需要通过专门的指令来访问该地址空间。</p>
@@ -304,9 +302,8 @@
     </div>
 
     
-    
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#4-1-%E7%AB%AF%E5%8F%A3%E3%80%81%E6%8E%A5%E5%8F%A3%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-number">1.</span> <span class="toc-text">4.1 端口、接口的区别</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-2-%E4%B8%8E%E7%A8%8B%E5%BA%8F%E4%B8%AD%E6%96%AD%E6%96%B9%E5%BC%8F%E7%9B%B8%E6%AF%94%EF%BC%8CDMA%E6%96%B9%E5%BC%8F%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-number">2.</span> <span class="toc-text">4.2 与程序中断方式相比，DMA方式的特点</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-3-%E5%B0%8F%E7%BB%93"><span class="toc-number">3.</span> <span class="toc-text">4.3 小结</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-4-%E4%BE%8B%E9%A2%98"><span class="toc-number">4.</span> <span class="toc-text">4.4 例题</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E7%AB%AF%E5%8F%A3%E3%80%81%E6%8E%A5%E5%8F%A3%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="toc-text">4.1 端口、接口的区别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-%E4%B8%8E%E7%A8%8B%E5%BA%8F%E4%B8%AD%E6%96%AD%E6%96%B9%E5%BC%8F%E7%9B%B8%E6%AF%94%EF%BC%8CDMA%E6%96%B9%E5%BC%8F%E7%9A%84%E7%89%B9%E7%82%B9"><span class="toc-text">4.2 与程序中断方式相比，DMA方式的特点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-%E5%B0%8F%E7%BB%93"><span class="toc-text">4.3 小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-%E4%BE%8B%E9%A2%98"><span class="toc-text">4.4 例题</span></a></li></ol>
       </div>
     
 

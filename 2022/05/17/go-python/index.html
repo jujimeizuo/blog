@@ -145,9 +145,8 @@
 
     </div>
     
-    
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#go-python"><span class="toc-number">1.</span> <span class="toc-text">go-python</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#go%E8%B0%83%E7%94%A8python%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">go调用python的过程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B0%83%E7%94%A8%E4%B8%AD%E5%BF%85%E7%94%A8%E5%88%B0%E5%88%B0%E5%87%A0%E4%B8%AA%E5%87%BD%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">调用中必用到到几个函数</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#go-python"><span class="toc-number">1.</span> <span class="toc-text">go-python</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#go%E8%B0%83%E7%94%A8python%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">go调用python的过程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E7%94%A8%E4%B8%AD%E5%BF%85%E7%94%A8%E5%88%B0%E5%88%B0%E5%87%A0%E4%B8%AA%E5%87%BD%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">调用中必用到到几个函数</span></a></li></ol>
       </div>
     
   </div>
@@ -156,8 +155,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -195,7 +193,7 @@
   <div class="content e-content" itemprop="articleBody">
     <p><strong>视觉智慧实践课上需要写深度学习-图像检索的大作业。Python是机器/深度学习御用开发语言，Golang是新时代后端开发语言。Python很适合算法写模型，而Golang很适合提供API服务，两位同志都红的发紫。（抄袭）</strong></p>
 <p><strong>所以算法方面用python写的sift，qt不想写（不喜欢），最近又在学go，所以准备用gin搭建web端，不过go和python之间好像有什么联系，没错，就是go-python，所以开始吧。</strong></p>
-<h4 id="go-python"><a href="#go-python" class="headerlink" title="go-python"></a>go-python</h4><ul>
+<h2 id="go-python"><a href="#go-python" class="headerlink" title="go-python"></a>go-python</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://github.com/sbinet/go-python">go-python</a>主要用在python2.x</li>
 <li><a target="_blank" rel="noopener" href="https://github.com/DataDog/go-python3">go-python3</a>主要用来在python3.x</li>
 </ul>
@@ -217,14 +215,14 @@
 <figure class="highlight bash"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo vim ~/.bash_profile</span><br><span class="line"><span class="built_in">export</span> <span class="variable">$PKG_CONFIG_PATH</span>=/Library/Frameworks/Python.framework/Versions/3.7/lib/pkgconfig</span><br><span class="line"><span class="built_in">source</span> ~/.bash_profile</span><br></pre></td></tr></tbody></table></figure>
 
 <p>最后<code>go build</code>可以顺利完成。</p>
-<h4 id="go调用python的过程"><a href="#go调用python的过程" class="headerlink" title="go调用python的过程"></a>go调用python的过程</h4><ol>
+<h2 id="go调用python的过程"><a href="#go调用python的过程" class="headerlink" title="go调用python的过程"></a>go调用python的过程</h2><ol>
 <li>初始化python环境</li>
 <li>引入模块py对象</li>
 <li>使用该模块的变量与函数</li>
 <li>解析结果</li>
 <li>销毁python3运行环境</li>
 </ol>
-<h4 id="调用中必用到到几个函数"><a href="#调用中必用到到几个函数" class="headerlink" title="调用中必用到到几个函数"></a>调用中必用到到几个函数</h4><p><code>init func()</code></p>
+<h2 id="调用中必用到到几个函数"><a href="#调用中必用到到几个函数" class="headerlink" title="调用中必用到到几个函数"></a>调用中必用到到几个函数</h2><p><code>init func()</code></p>
 <figure class="highlight go"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">func</span> <span class="title">init</span><span class="params">()</span></span> {</span><br><span class="line">    python3.Py_Initialize()</span><br><span class="line">    <span class="keyword">if</span> !python3.Py_IsInitialized() {</span><br><span class="line">        fmt.Printf(<span class="string">"Error initializing the python interpreter"</span>)</span><br><span class="line">        os.Exit(<span class="number">1</span>)</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <p><code>ImportModule func(dir, name strng) *python3.PyObject</code></p>
@@ -302,9 +300,8 @@
     </div>
 
     
-    
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-4"><a class="toc-link" href="#go-python"><span class="toc-number">1.</span> <span class="toc-text">go-python</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#go%E8%B0%83%E7%94%A8python%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">go调用python的过程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%B0%83%E7%94%A8%E4%B8%AD%E5%BF%85%E7%94%A8%E5%88%B0%E5%88%B0%E5%87%A0%E4%B8%AA%E5%87%BD%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">调用中必用到到几个函数</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#go-python"><span class="toc-number">1.</span> <span class="toc-text">go-python</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#go%E8%B0%83%E7%94%A8python%E7%9A%84%E8%BF%87%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">go调用python的过程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E7%94%A8%E4%B8%AD%E5%BF%85%E7%94%A8%E5%88%B0%E5%88%B0%E5%87%A0%E4%B8%AA%E5%87%BD%E6%95%B0"><span class="toc-number">3.</span> <span class="toc-text">调用中必用到到几个函数</span></a></li></ol>
       </div>
     
 

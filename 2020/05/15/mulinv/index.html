@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://blog.jujimeizuo.cn/images/2020/05/20200515210155713.png">
 <meta property="og:image" content="https://blog.jujimeizuo.cn/images/2020/05/20200515210313703.png">
 <meta property="og:image" content="https://blog.jujimeizuo.cn/images/2020/05/2020051521071465.png">
-<meta property="og:image" content="https://img-blog.csdnimg.cn/20200515212401342.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2Z6dHNpbGx5,size_16,color_FFFFFF,t_70">
+<meta property="og:image" content="https://blog.jujimeizuo.cn/images/2020/05/20200515212401342.png">
 <meta property="article:published_time" content="2020-05-15T13:39:23.000Z">
 <meta property="article:modified_time" content="2025-12-19T13:50:29.069Z">
 <meta property="article:author" content="jujimeizuo">
@@ -160,7 +160,6 @@
 
     </div>
     
-    
       <div id="toc">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%86%E5%85%83%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="toc-number">1.</span> <span class="toc-text">逆元的定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B1%82%E8%A7%A3%E9%80%86%E5%85%83%E7%9A%84%E4%B8%89%E7%A7%8D%E6%96%B9%E6%B3%95"><span class="toc-number">2.</span> <span class="toc-text">求解逆元的三种方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8B%99%E5%87%BB%E7%BE%8E%E4%BD%90%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2%E7%9A%84%E6%84%9F%E6%83%B3"><span class="toc-number">3.</span> <span class="toc-text">狙击美佐第一篇博客的感想</span></a></li></ol>
       </div>
@@ -171,8 +170,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -213,7 +211,7 @@
 <p><img src="/images/2020/05/2020051521045445.png" loading="lazy" decoding="async" width="232" height="57"></p>
 <p>那么为什么要有逆元呢？逆元有什么作用？ 加减乘与模运算的顺序交换不会影响结果，即可用分配律，但是除法呢？答案是不行的，那么有什么办法可以完成除法与模运算之间的运算呢，这时候就是主角逆元登场了。 例如求解$(a / b) mod p$ 先求出b关于p的逆元x，即$b*x≡1 \; (mod\; p)$，将其带入上式得 $(\frac{a}{b} * b * x)≡ 1 (mod p) -&gt; (a * x)≡1(mod\; p)$ 即可将除法转化成乘法，是不是很有趣？ 逆元存在的条件：<strong>a与p互质，即gcd(a,p)=1</strong>。</p>
 <h2 id="求解逆元的三种方法"><a href="#求解逆元的三种方法" class="headerlink" title="求解逆元的三种方法"></a>求解逆元的三种方法</h2><ol>
-<li><p>==费马小定理== 当p为素数时，则有</p>
+<li><p><strong>费马小定理</strong> 当p为素数时，则有</p>
 <p><img src="/images/2020/05/20200515210155713.png" loading="lazy" decoding="async" width="212" height="80"></p>
 </li>
 </ol>
@@ -224,7 +222,7 @@
 <figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="function">ll <span class="title">FPM</span><span class="params">(ll x,ll power,ll mod)</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    ll ans = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span>(power)</span><br><span class="line">    {</span><br><span class="line">        <span class="keyword">if</span>(power &amp; <span class="number">1</span>)</span><br><span class="line">        {</span><br><span class="line">            ans = (ans * x) % mod;</span><br><span class="line">        }</span><br><span class="line">        x = (x * x) % mod;</span><br><span class="line">        power &gt;&gt;= <span class="number">1</span>;</span><br><span class="line">    }</span><br><span class="line">    <span class="keyword">return</span> ans % mod;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <ol start="2">
-<li>==扩展欧几里得算法==</li>
+<li><strong>扩展欧几里得算法</strong></li>
 </ol>
 <p>ax≡1(mod p)-&gt;ax = pk + 1 当a，p互质时，gcd(a,b)=1，即将上式转化为</p>
 <p><img src="/images/2020/05/2020051521071465.png" loading="lazy" decoding="async" width="234" height="65"></p>
@@ -239,8 +237,8 @@
 <figure class="highlight cpp"><table><tbody><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="type">long</span> <span class="type">long</span> ll;</span><br><span class="line"><span class="function">ll <span class="title">exgcd</span><span class="params">(ll a,ll b,ll &amp;x,ll &amp;y)</span> <span class="comment">//扩展欧几里得算法</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    <span class="keyword">if</span>(b == <span class="number">0</span>)</span><br><span class="line">    {</span><br><span class="line">        x = <span class="number">1</span>;</span><br><span class="line">        y = <span class="number">0</span>;</span><br><span class="line">        <span class="keyword">return</span> a;</span><br><span class="line">    }</span><br><span class="line">    ll ret = <span class="built_in">exgcd</span>(b, a % b, x, y);</span><br><span class="line">    ll t = x;</span><br><span class="line">    x = y;</span><br><span class="line">    y = t - a / b * x;</span><br><span class="line">    <span class="keyword">return</span> ret;</span><br><span class="line">}</span><br><span class="line"><span class="function">ll <span class="title">inv</span><span class="params">(<span class="type">int</span> a, <span class="type">int</span> mod)</span>  <span class="comment">//求a在mod下的逆元，如果不存在返回-1</span></span></span><br><span class="line"><span class="function"></span>{</span><br><span class="line">    ll x, y;</span><br><span class="line">    ll d = <span class="built_in">exgcd</span>(a, mod, x, y);</span><br><span class="line">    <span class="keyword">return</span> d ? (x % mod + mod) % mod : <span class="number">-1</span>;</span><br><span class="line">}</span><br></pre></td></tr></tbody></table></figure>
 
 <ol start="3">
-<li><p>==线性递推==</p>
-<p>过程如下： <img src="https://img-blog.csdnimg.cn/20200515212401342.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2Z6dHNpbGx5,size_16,color_FFFFFF,t_70" alt="在这里插入图片描述" loading="lazy" decoding="async"> 这里就不再详细描述了……直接上代码！！！(打字太累了)</p>
+<li><p><strong>线性递推</strong></p>
+<p>过程如下： <img src="/images/2020/05/20200515212401342.png.webp" alt="在这里插入图片描述" loading="lazy" decoding="async" width="618" height="426"> 这里就不再详细描述了……直接上代码！！！(打字太累了)</p>
 </li>
 </ol>
 <p>代码如下：</p>
@@ -317,7 +315,6 @@
 </ul>
     </div>
 
-    
     
       <div id="toc-footer" style="display: none">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%86%E5%85%83%E7%9A%84%E5%AE%9A%E4%B9%89"><span class="toc-number">1.</span> <span class="toc-text">逆元的定义</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B1%82%E8%A7%A3%E9%80%86%E5%85%83%E7%9A%84%E4%B8%89%E7%A7%8D%E6%96%B9%E6%B3%95"><span class="toc-number">2.</span> <span class="toc-text">求解逆元的三种方法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8B%99%E5%87%BB%E7%BE%8E%E4%BD%90%E7%AC%AC%E4%B8%80%E7%AF%87%E5%8D%9A%E5%AE%A2%E7%9A%84%E6%84%9F%E6%83%B3"><span class="toc-number">3.</span> <span class="toc-text">狙击美佐第一篇博客的感想</span></a></li></ol>

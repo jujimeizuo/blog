@@ -153,7 +153,6 @@
 
     </div>
     
-    
       <div id="toc">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.</span> <span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%BC%E8%BF%B0%E7%BB%93%E6%9E%84"><span class="toc-number">2.</span> <span class="toc-text">综述结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%B2%81%E6%A3%92-VSLAM"><span class="toc-number">3.</span> <span class="toc-text">鲁棒 VSLAM</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2"><span class="toc-number">3.1.</span> <span class="toc-text">运动分割</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%83%8C%E6%99%AF-%E5%89%8D%E6%99%AF%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-number">3.1.1.</span> <span class="toc-text">背景&#x2F;前景初始化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%A0%E4%BD%95%E7%BA%A6%E6%9D%9F"><span class="toc-number">3.1.2.</span> <span class="toc-text">几何约束</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%89%E6%B5%81"><span class="toc-number">3.1.3.</span> <span class="toc-text">光流</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E6%88%91%E8%BF%90%E5%8A%A8%E7%BA%A6%E6%9D%9F"><span class="toc-number">3.1.4.</span> <span class="toc-text">自我运动约束</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-number">3.1.5.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%BD%8D%E4%B8%8E-3D-%E9%87%8D%E5%BB%BA"><span class="toc-number">3.2.</span> <span class="toc-text">定位与 3D 重建</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E7%89%B9%E5%BE%81"><span class="toc-number">3.2.1.</span> <span class="toc-text">基于特征</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-number">3.2.2.</span> <span class="toc-text">基于深度学习</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2%E4%B8%8E-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.</span> <span class="toc-text">动态物体分割与 3D 跟踪</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2"><span class="toc-number">4.1.</span> <span class="toc-text">动态物体分割</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%9F%E8%AE%A1%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9"><span class="toc-number">4.1.1.</span> <span class="toc-text">统计模型选择</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%90%E7%A9%BA%E9%97%B4%E8%81%9A%E7%B1%BB"><span class="toc-number">4.1.2.</span> <span class="toc-text">子空间聚类</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%A0%E4%BD%95"><span class="toc-number">4.1.3.</span> <span class="toc-text">几何</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-1"><span class="toc-number">4.1.4.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E7%9A%84-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.2.</span> <span class="toc-text">动态物体的 3D 跟踪</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BD%A8%E8%BF%B9%E4%B8%89%E8%A7%92%E6%B5%8B%E9%87%8F"><span class="toc-number">4.2.1.</span> <span class="toc-text">轨迹三角测量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%B2%92%E5%AD%90%E6%BB%A4%E6%B3%A2"><span class="toc-number">4.2.2.</span> <span class="toc-text">粒子滤波</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%81%94%E5%90%88%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2%E4%B8%8E%E9%87%8D%E5%BB%BA"><span class="toc-number">5.</span> <span class="toc-text">联合运动分割与重建</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%A0%E5%BC%8F%E5%88%86%E8%A7%A3"><span class="toc-number">5.1.</span> <span class="toc-text">因式分解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%9A%E5%88%9A%E4%BD%93%E8%BF%90%E5%8A%A8%E7%BB%93%E6%9E%84%EF%BC%88MBSfM%EF%BC%89"><span class="toc-number">5.1.1.</span> <span class="toc-text">多刚体运动结构（MBSfM）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%9E%E5%88%9A%E6%80%A7%E8%BF%90%E5%8A%A8%E7%BB%93%E6%9E%84%EF%BC%88NRSfM%EF%BC%89"><span class="toc-number">5.1.2.</span> <span class="toc-text">非刚性运动结构（NRSfM）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%98%E7%82%B9%E5%92%8C%E7%BC%BA%E7%82%B9"><span class="toc-number">6.</span> <span class="toc-text">优点和缺点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2-1"><span class="toc-number">6.1.</span> <span class="toc-text">运动分割</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2-1"><span class="toc-number">6.2.</span> <span class="toc-text">动态物体分割</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">6.3.</span> <span class="toc-text">动态物体 3D 跟踪</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%81%94%E5%90%88%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2%E4%B8%8E%E9%87%8D%E5%BB%BA-1"><span class="toc-number">6.4.</span> <span class="toc-text">联合运动分割与重建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-2"><span class="toc-number">6.5.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Reference"><span class="toc-number">7.</span> <span class="toc-text">Reference</span></a></li></ol>
       </div>
@@ -164,8 +163,7 @@
     
     <div class="content index py4 ">
         
-        
-<article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
+        <article class="post h-entry auto-heading-numbers" itemscope itemtype="http://schema.org/BlogPosting">
   <header>
     
     <h1 class="posttitle p-name" itemprop="name headline">
@@ -384,7 +382,7 @@
 </blockquote>
 <h4 id="多刚体运动结构（MBSfM）"><a href="#多刚体运动结构（MBSfM）" class="headerlink" title="多刚体运动结构（MBSfM）"></a>多刚体运动结构（MBSfM）</h4><p>将刚体相机运动的 SfM 推广到 n 个刚体运动。</p>
 <h4 id="非刚性运动结构（NRSfM）"><a href="#非刚性运动结构（NRSfM）" class="headerlink" title="非刚性运动结构（NRSfM）"></a>非刚性运动结构（NRSfM）</h4><p>基于因式分解在缩放正投影相机模型下的非刚性运动。</p>
-<h2 id="优点和缺点"><a href="#优点和缺点" class="headerlink" title="优点和缺点"></a>优点和缺点</h2><h3 id="运动分割-1"><a href="#运动分割-1" class="headerlink" title="运动分割"></a>运动分割</h3><table>
+<h2 id="优点和缺点"><a href="#优点和缺点" class="headerlink" title="优点和缺点"></a>优点和缺点</h2><h3 id="运动分割-1"><a href="#运动分割-1" class="headerlink" title="运动分割"></a>运动分割</h3><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>方法</th>
@@ -412,8 +410,8 @@
 <td>通过拟合符合定义的自我运动的特征，轻松地将静态特征与动态特征分割开来，可以实时，能处理退化运动</td>
 <td>需要相机运动的先验知识，当物体暂时静止时，被视为静态场景的一部分</td>
 </tr>
-</tbody></table>
-<h3 id="动态物体分割-1"><a href="#动态物体分割-1" class="headerlink" title="动态物体分割"></a>动态物体分割</h3><table>
+</tbody></table></div>
+<h3 id="动态物体分割-1"><a href="#动态物体分割-1" class="headerlink" title="动态物体分割"></a>动态物体分割</h3><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>方法</th>
@@ -436,8 +434,8 @@
 <td>可以处理非线性流形中的数据</td>
 <td>1. 仅支持基本矩阵作为运动模型，无法处理退化运动<br>2. 计算基本矩阵所需的图像相对于运动数量呈指数增长</td>
 </tr>
-</tbody></table>
-<h3 id="动态物体-3D-跟踪"><a href="#动态物体-3D-跟踪" class="headerlink" title="动态物体 3D 跟踪"></a>动态物体 3D 跟踪</h3><table>
+</tbody></table></div>
+<h3 id="动态物体-3D-跟踪"><a href="#动态物体-3D-跟踪" class="headerlink" title="动态物体 3D 跟踪"></a>动态物体 3D 跟踪</h3><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>方法</th>
@@ -455,8 +453,8 @@
 <td>能够进行动态物体的 3D 重建和跟踪且能实时工作（严格限于少量动态物体），不需要关于物体轨迹的知识</td>
 <td>很难扩展到非刚性重建，不符合恒定速度运动模型</td>
 </tr>
-</tbody></table>
-<h3 id="联合运动分割与重建-1"><a href="#联合运动分割与重建-1" class="headerlink" title="联合运动分割与重建"></a>联合运动分割与重建</h3><table>
+</tbody></table></div>
+<h3 id="联合运动分割与重建-1"><a href="#联合运动分割与重建-1" class="headerlink" title="联合运动分割与重建"></a>联合运动分割与重建</h3><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>方法</th>
@@ -469,8 +467,8 @@
 <td>1. 运动分割和重建问题可以同时解决<br>2. 不需要关于相机运动的知识<br>3. 可以扩展到非刚性重建</td>
 <td>1. 大多数方法基于正投影或仿射相机模型工作，阻止了它在具有大透视效果条件下的实现<br>2. 不能实时，因为所有特征点轨迹必须事先可用，其次大多数方法基于 SVD，复杂度过高<br>3. 可能需要先验知识（场景中动态对象的数量、测量矩阵的秩或物体的维度）<br>4. 对噪声和异常值敏感<br>5. 缺失数据也是一个问题</td>
 </tr>
-</tbody></table>
-<h3 id="深度学习-2"><a href="#深度学习-2" class="headerlink" title="深度学习"></a>深度学习</h3><table>
+</tbody></table></div>
+<h3 id="深度学习-2"><a href="#深度学习-2" class="headerlink" title="深度学习"></a>深度学习</h3><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
 <thead>
 <tr>
 <th>优点</th>
@@ -481,7 +479,7 @@
 <td>1. 不需要手动特征提取，会使得特征对应问题的减少（噪声、异常值、跟踪丢失、遮挡导致的缺失数据）<br>2. 不需要指定相机模型<br>3. 学习数据非线性表示的能力提供了不同环境中良好泛化的机会，不需要针对不同环境手动微调算法参数的标准基于特征的方法</td>
 <td>1. 动态物体分割和重建技术涉及几何计算，构建一个能理解这种几何并与标准基于特征的技术相比效果更好的 DNN 架构更难<br>2. 提取的时空特征不精确，并且不理解动态对象的几何形状</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h2><ul>
 <li><a target="_blank" rel="noopener" href="https://www.cs.ox.ac.uk/files/9926/Visual%20Slam.pdf">cs.ox.ac.uk/files/9926/Visual Slam.pdf</a></li>
 </ul>
@@ -555,7 +553,6 @@
 </ul>
     </div>
 
-    
     
       <div id="toc-footer" style="display: none">
         <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8B%E7%BB%8D"><span class="toc-number">1.</span> <span class="toc-text">介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%BC%E8%BF%B0%E7%BB%93%E6%9E%84"><span class="toc-number">2.</span> <span class="toc-text">综述结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%B2%81%E6%A3%92-VSLAM"><span class="toc-number">3.</span> <span class="toc-text">鲁棒 VSLAM</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2"><span class="toc-number">3.1.</span> <span class="toc-text">运动分割</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%83%8C%E6%99%AF-%E5%89%8D%E6%99%AF%E5%88%9D%E5%A7%8B%E5%8C%96"><span class="toc-number">3.1.1.</span> <span class="toc-text">背景&#x2F;前景初始化</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%A0%E4%BD%95%E7%BA%A6%E6%9D%9F"><span class="toc-number">3.1.2.</span> <span class="toc-text">几何约束</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%89%E6%B5%81"><span class="toc-number">3.1.3.</span> <span class="toc-text">光流</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E6%88%91%E8%BF%90%E5%8A%A8%E7%BA%A6%E6%9D%9F"><span class="toc-number">3.1.4.</span> <span class="toc-text">自我运动约束</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-number">3.1.5.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%BD%8D%E4%B8%8E-3D-%E9%87%8D%E5%BB%BA"><span class="toc-number">3.2.</span> <span class="toc-text">定位与 3D 重建</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E7%89%B9%E5%BE%81"><span class="toc-number">3.2.1.</span> <span class="toc-text">基于特征</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9F%BA%E4%BA%8E%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0"><span class="toc-number">3.2.2.</span> <span class="toc-text">基于深度学习</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2%E4%B8%8E-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.</span> <span class="toc-text">动态物体分割与 3D 跟踪</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2"><span class="toc-number">4.1.</span> <span class="toc-text">动态物体分割</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%9F%E8%AE%A1%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9"><span class="toc-number">4.1.1.</span> <span class="toc-text">统计模型选择</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%90%E7%A9%BA%E9%97%B4%E8%81%9A%E7%B1%BB"><span class="toc-number">4.1.2.</span> <span class="toc-text">子空间聚类</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%A0%E4%BD%95"><span class="toc-number">4.1.3.</span> <span class="toc-text">几何</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-1"><span class="toc-number">4.1.4.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E7%9A%84-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">4.2.</span> <span class="toc-text">动态物体的 3D 跟踪</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%BD%A8%E8%BF%B9%E4%B8%89%E8%A7%92%E6%B5%8B%E9%87%8F"><span class="toc-number">4.2.1.</span> <span class="toc-text">轨迹三角测量</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%B2%92%E5%AD%90%E6%BB%A4%E6%B3%A2"><span class="toc-number">4.2.2.</span> <span class="toc-text">粒子滤波</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%81%94%E5%90%88%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2%E4%B8%8E%E9%87%8D%E5%BB%BA"><span class="toc-number">5.</span> <span class="toc-text">联合运动分割与重建</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%A0%E5%BC%8F%E5%88%86%E8%A7%A3"><span class="toc-number">5.1.</span> <span class="toc-text">因式分解</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%A4%9A%E5%88%9A%E4%BD%93%E8%BF%90%E5%8A%A8%E7%BB%93%E6%9E%84%EF%BC%88MBSfM%EF%BC%89"><span class="toc-number">5.1.1.</span> <span class="toc-text">多刚体运动结构（MBSfM）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%9D%9E%E5%88%9A%E6%80%A7%E8%BF%90%E5%8A%A8%E7%BB%93%E6%9E%84%EF%BC%88NRSfM%EF%BC%89"><span class="toc-number">5.1.2.</span> <span class="toc-text">非刚性运动结构（NRSfM）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%98%E7%82%B9%E5%92%8C%E7%BC%BA%E7%82%B9"><span class="toc-number">6.</span> <span class="toc-text">优点和缺点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2-1"><span class="toc-number">6.1.</span> <span class="toc-text">运动分割</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93%E5%88%86%E5%89%B2-1"><span class="toc-number">6.2.</span> <span class="toc-text">动态物体分割</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8A%A8%E6%80%81%E7%89%A9%E4%BD%93-3D-%E8%B7%9F%E8%B8%AA"><span class="toc-number">6.3.</span> <span class="toc-text">动态物体 3D 跟踪</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%81%94%E5%90%88%E8%BF%90%E5%8A%A8%E5%88%86%E5%89%B2%E4%B8%8E%E9%87%8D%E5%BB%BA-1"><span class="toc-number">6.4.</span> <span class="toc-text">联合运动分割与重建</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-2"><span class="toc-number">6.5.</span> <span class="toc-text">深度学习</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Reference"><span class="toc-number">7.</span> <span class="toc-text">Reference</span></a></li></ol>

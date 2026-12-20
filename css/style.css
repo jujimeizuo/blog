@@ -830,6 +830,12 @@ body {
   display: none;
   margin-right: 2rem;
 }
+#header-post #menu.is-open {
+  display: block;
+}
+#header-post #menu > br {
+  display: none;
+}
 #header-post #nav {
   color: #363636;
   letter-spacing: 0.01em;
@@ -856,7 +862,7 @@ body {
   color: #3273dc;
 }
 #header-post #actions {
-  float: right;
+  display: block;
   margin-top: 1.5rem;
   margin-right: 2rem;
   width: 100%;
@@ -880,43 +886,116 @@ body {
   margin: 0;
 }
 #header-post #toc {
-  float: right;
-  clear: both;
-  overflow: auto;
-  margin-top: 2rem;
-  margin-right: 2.5rem;
-  padding-right: 2rem;
-  width: 24rem;
-  max-width: calc(100vw - 2rem);
-  max-height: calc(95vh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   text-align: left;
 }
-#header-post #toc a:hover {
-  color: #3273dc;
+#header-post #toc ol {
+  margin: 0;
+  padding: 0;
 }
-#header-post #toc .toc-level-1 > .toc-link {
-  display: none;
+#header-post #toc .toc {
+  padding: 0 0.5rem 0 1.5rem;
 }
-#header-post #toc .toc-level-2 {
+#header-post #toc .toc-child {
+  padding-left: 1rem;
+}
+#header-post #toc .toc-item {
+  position: relative;
   color: #4a4a4a;
   font-size: 0.95rem;
 }
 #header-post #toc .toc-level-3 {
-  color: #7a7a7a;
-  font-size: 0.85rem;
+  color: #696969;
+  font-size: 0.875rem;
 }
-#header-post #toc .toc-level-4 {
-  color: #626262;
-  font-size: 0.75rem;
-}
-#header-post #toc .toc-level-5 {
-  display: none;
-}
+#header-post #toc .toc-level-4,
+#header-post #toc .toc-level-5,
 #header-post #toc .toc-level-6 {
+  color: #707070;
+  font-size: 0.825rem;
+}
+#header-post #toc .toc-link {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.2rem 0.5rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  border-left: 2px solid transparent;
+}
+#header-post #toc .toc-link:not([href]) {
   display: none;
+}
+#header-post #toc .toc-link:hover,
+#header-post #toc .toc-link:focus-visible,
+#header-post #toc .toc-link[aria-current] {
+  color: #3273dc;
+}
+#header-post #toc .toc-link[aria-current] {
+  border-color: #3273dc;
 }
 #header-post #toc .toc-number {
-  display: inline;
+  flex: none;
+}
+#header-post #toc .toc-toggle {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #7a7a7a;
+  cursor: pointer;
+}
+#header-post #toc .toc-toggle::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: rotate(-45deg);
+}
+#header-post #toc .toc-toggle[aria-expanded="true"]::after {
+  transform: rotate(45deg);
+}
+#header-post #toc .toc-toggle:hover,
+#header-post #toc .toc-toggle:focus-visible {
+  color: #3273dc;
+}
+@media screen and (min-width: 1440px) {
+  #header-post #menu-icon {
+    position: absolute;
+    right: 0;
+  }
+  #header-post #menu.is-open {
+    display: flex;
+    flex-direction: column;
+    width: 26.5rem;
+    max-height: calc(100vh - 3.5rem);
+  }
+  #header-post #nav {
+    padding-right: 2.5rem;
+  }
+  #header-post #actions {
+    align-self: flex-end;
+    width: auto;
+  }
+  #header-post #actions ul,
+  #header-post #actions .info {
+    display: inline-block;
+  }
+  #header-post #actions .info {
+    float: left;
+    margin-right: 2rem;
+  }
+  #header-post #toc {
+    margin: 2rem 1rem 0 1.5rem;
+  }
 }
 @media screen and (max-width: 499px) {
   #header-post {
@@ -937,6 +1016,7 @@ body {
     top: 4rem;
     right: 1rem;
     overflow: auto;
+    overscroll-behavior: contain;
     margin: 0;
     padding: 1rem;
     width: 24rem;
@@ -948,8 +1028,7 @@ body {
     box-shadow: 0 6px 20px rgba(0,0,0,0.12);
   }
   #header-post #actions {
-    float: none;
-    margin: 0.75rem 0 0;
+    margin: 0 0 1rem;
     width: auto;
     text-align: left;
   }
@@ -957,14 +1036,10 @@ body {
     padding-right: 0;
   }
   #header-post #toc {
-    float: none;
-    clear: none;
-    display: block;
-    margin: 1rem 0 0;
-    padding-right: 0;
-    width: 100%;
-    max-width: none;
-    max-height: none;
+    overflow: visible;
+  }
+  #header-post #nav {
+    margin-bottom: 1rem;
   }
 }
 @media screen and (min-width: 901px) {
@@ -973,21 +1048,6 @@ body {
   }
   #header-post #top-icon-tablet {
     display: none !important;
-  }
-}
-@media screen and (min-width: 1199px) {
-  #header-post #actions {
-    width: auto;
-  }
-  #header-post #actions ul {
-    display: inline-block;
-    float: right;
-  }
-  #header-post #actions .info {
-    display: inline;
-    float: left;
-    margin-right: 2rem;
-    font-style: italic;
   }
 }
 @media print {
@@ -1217,14 +1277,41 @@ article .content {
   line-height: 1.75;
 /* http://webdesignerwall.com/tutorials/css-elastic-videos */
 }
-article .content h1 {
-  margin-top: 1rem;
-  margin-bottom: 0.3rem;
-  font-weight: 500;
+article .content.e-content {
+  display: block;
+  min-height: 0;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+article .content.e-content pre,
+article .content.e-content code,
+article .content.e-content kbd,
+article .content.e-content samp,
+article .content.e-content .MathJax,
+article .content.e-content .MathJax_Display {
+  text-autospace: no-autospace;
+}
+article .content.e-content > :first-child {
+  margin-top: 0;
+}
+article .content.e-content .MathJax_Display {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25em 0;
 }
 article .content h1 {
+  margin-top: 1rem;
   margin-bottom: 0.1rem;
+  font-weight: 500;
   font-size: 1.4rem;
+}
+article .content h2,
+article .content h3,
+article .content h4,
+article .content h5,
+article .content h6 {
+  display: block;
+  scroll-margin-top: 1.5rem;
+  text-wrap: pretty;
 }
 article .content h2,
 article .content h3 {
@@ -1240,36 +1327,78 @@ article .content h3 a:hover {
   text-decoration: none;
 }
 article .content h2 {
-  margin-top: 0.6rem;
-  margin-bottom: 0.64em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
   font-size: 1.4rem;
   font-weight: 600;
   line-height: 1.4;
 }
 article .content h3 {
-  margin-top: 1.6em;
-  margin-bottom: 0.8em;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
   font-size: 1.1rem;
   font-weight: 600;
   line-height: 1.5;
 }
-article .content h2 + h3 {
-  margin-top: 0.8em;
-}
 article .content h4,
 article .content h5,
 article .content h6 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #4a4a4a;
   font-size: 1rem;
+}
+article .content h2 + h3,
+article .content h3 + h4,
+article .content h4 + h5,
+article .content h5 + h6 {
+  margin-top: 0.75rem;
 }
 article .content pre {
   font-size: 15px;
   line-height: 22px;
 }
-article .content > table {
-  font-size: 14px;
+article .content .highlight,
+article .content > pre,
+article .content .table-scroll {
+  margin: 1.1rem 0;
+  max-width: 100%;
 }
-article .content > table th {
+article .content > pre {
+  padding-bottom: 10px;
+}
+article .content .table-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+article .content .table-scroll:focus-visible {
+  outline: 2px solid #3273dc;
+  outline-offset: 2px;
+}
+article .content .table-scroll > table {
+  font-size: 14px;
+  line-height: 1.6;
+}
+article .content .table-scroll > table th,
+article .content .table-scroll > table td {
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+  min-width: 11em;
+  overflow-wrap: anywhere;
+}
+article .content .table-scroll > table th:first-child,
+article .content .table-scroll > table td:first-child {
+  min-width: 7em;
+}
+article .content .table-scroll > table code {
+  white-space: nowrap;
+}
+article .content .table-scroll > table th {
   font-size: 15px;
+  border-bottom: 1px solid #dbdbdb;
+}
+article .content .table-scroll > table tbody tr + tr > td {
+  border-top: 1px solid rgba(219,219,219,0.55);
 }
 article .content p {
   margin: 0.8em 0;
@@ -1285,6 +1414,13 @@ article .content video {
   margin: auto;
   max-width: 100%;
   height: auto;
+}
+article .content > img,
+article .content > p img,
+article .content > video,
+article .content > figure:not(.highlight) img {
+  margin: 1.25rem auto;
+  border-radius: 4px;
 }
 article .content .video-container {
   position: relative;
@@ -1302,39 +1438,32 @@ article .content .video-container embed {
   width: 100%;
   height: 100%;
 }
-article .content blockquote {
-  margin: 1rem 10px;
-  padding: 0.5em 10px;
-  background: inherit;
-  color: #7a7a7a;
-  quotes: "\201C" "\201D" "\2018" "\2019";
-  font-weight: bold;
+article .content blockquote:not(.hexo-callout) {
+  margin: 1.2rem 0;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 3px solid #dbdbdb;
+  color: #646464;
 }
-article .content blockquote p {
-  margin: 0;
+article .content blockquote:not(.hexo-callout) > :first-child {
+  margin-top: 0;
 }
-article .content blockquote:before {
-  margin-right: 0.25em;
-  color: #7a7a7a;
-  content: "\201C";
-  vertical-align: -0.4em;
-  font-size: 2em;
-  line-height: 0.1em;
+article .content blockquote:not(.hexo-callout) > :last-child {
+  margin-bottom: 0;
 }
-article .content blockquote footer {
-  margin: line-height 0;
+article .content blockquote:not(.hexo-callout) footer {
+  margin-top: 0.5rem;
   color: #7a7a7a;
   font-size: 12px;
 }
-article .content blockquote footer a {
+article .content blockquote:not(.hexo-callout) footer a {
   background-image: linear-gradient(transparent, transparent 5px, #7a7a7a 5px, #7a7a7a);
   color: #7a7a7a;
 }
-article .content blockquote footer a:hover {
+article .content blockquote:not(.hexo-callout) footer a:hover {
   background-image: linear-gradient(transparent, transparent 4px, #959595 4px, #959595);
   color: #959595;
 }
-article .content blockquote footer cite:before {
+article .content blockquote:not(.hexo-callout) footer cite:before {
   padding: 0 0.5em;
   content: "—";
 }
@@ -1447,10 +1576,10 @@ article.auto-heading-numbers .content h2 {
 article.auto-heading-numbers .content h2::before {
   content: counter(article-h2) ". ";
 }
-article.auto-heading-numbers .content h3 {
+article.auto-heading-numbers .content h2 ~ h3 {
   counter-increment: article-h3;
 }
-article.auto-heading-numbers .content h3::before {
+article.auto-heading-numbers .content h2 ~ h3::before {
   content: counter(article-h2) "." counter(article-h3) " ";
 }
 .posttitle {
